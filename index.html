@@ -83,13 +83,12 @@ h2{font-size:clamp(34px,5vw,50px)}h3{font-size:26px;font-weight:600}p{margin:0}a
 
 <style>
 #simulacoes{background:var(--card)}.sv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}.sv video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px}.sv h3{margin:16px 0 6px}
-.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:44px;padding-top:32px;border-top:1px solid var(--ln)}.par p{margin-top:8px}
-@media(max-width:760px){.sv,.par{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:760px){.sv{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="simulacoes"><div class="w"><h2>Simulações de usinagem</h2><div class="sv">
 <div><video controls preload="metadata" playsinline poster="capa-torneamento.jpg" src="torneamento.mp4"></video><h3>Torneamento</h3><p>Peça com canais e rosca, da barra ao acabamento.</p></div>
 <div><video controls preload="metadata" playsinline poster="capa-peca-em-morsa.jpg" src="peca-em-morsa.mp4"></video><h3>Fresamento em morsa, no Fusion 360</h3><p>Aplicação de uma peça em morsa, respeitando os limites de fixação e corte. A simulação verifica a acessibilidade da ferramenta e garante uma usinagem segura e adequada.</p></div></div>
-<div class="par"><div><h3>Rosca interna e externa 100% parametrizada</h3><p>Feita para produção seriada: reduz o tempo de preparação e elimina o cálculo manual do operador, com mais agilidade, padronização e eficiência.</p></div><div><h3>Chaveta no torno com ferramenta acionada</h3><p>Processo de chaveta no torno CNC, com ferramenta acionada e programa 100% paramétrico.</p></div></div>
 </div></section>
 
 <style>
