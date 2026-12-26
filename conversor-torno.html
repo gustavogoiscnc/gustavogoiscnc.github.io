@@ -1,4 +1,13 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>// abertura: frente de um torno CNC com as portas fechadas; ao iniciar o ciclo as portas correm e a camera entra
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>// jato de refrigeracao: tubo curvo que ondula, do bico ate o ponto de corte
+function jatoCria(cena){const N=16,M=10,g=new THREE.BufferGeometry(),X=[];g.setAttribute('position',new THREE.BufferAttribute(new Float32Array((N+1)*M*3),3));for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*M+j,b=i*M+(j+1)%M;X.push(a,b,a+M,b,b+M,a+M)}g.setIndex(X);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0xe6f5fc,roughness:.12,metalness:0,transparent:true,opacity:.74,side:THREE.DoubleSide,depthWrite:false,emissive:0x5f7f90,emissiveIntensity:.35}));m.frustumCulled=false;m.visible=false;m.renderOrder=3;cena.add(m);m.userData={N,M};return m}
+function jatoPoe(m,E,T,r0,r1,h,t){const{N,M}=m.userData,P=m.geometry.attributes.position.array,d=T.clone().sub(E),L=d.length()||1,u=d.clone().divideScalar(L),a=new THREE.Vector3(Math.abs(u.y)>.9?1:0,Math.abs(u.y)>.9?0:1,0).cross(u).normalize(),b=u.clone().cross(a);let k=0;for(let i=0;i<=N;i++){const s=i/N,y=h*4*s*(1-s),w=Math.sin(t*46-s*17)*.22*s+Math.sin(t*71-s*29)*.13*s;for(let j=0;j<M;j++){const f=j/M*6.2832,r=(r0+(r1-r0)*s)*(1+.16*s*Math.sin(f*3+t*60-s*22)+w*.5),c=Math.cos(f)*r+w*r0,q=Math.sin(f)*r;P[k++]=E.x+d.x*s+a.x*c+b.x*q;P[k++]=E.y+d.y*s+y+a.y*c+b.y*q;P[k++]=E.z+d.z*s+a.z*c+b.z*q}}m.geometry.attributes.position.needsUpdate=true;m.geometry.computeVertexNormals();m.visible=true}
+// forca da refrigeracao: controle com manometro, 0 a 100 (50 = normal)
+let JF=1;
+function jatoForca(v){JF=v<50?.3+.7*v/50:1+(v-50)/50*1.15}
+function jatoMed(depois){const d=document.createElement('div');d.className='jmed';let mk='';for(let i=0;i<=10;i++){const a=Math.PI*(.8+1.4*i/10),c=Math.cos(a),s=Math.sin(a);mk+=`<path d="M${24+17*c} ${24+17*s}L${24+20.5*c} ${24+20.5*s}" stroke="${i>7?'#ff6b57':'#c9d6e2'}" stroke-width="${i%5?1.2:2.2}"/>`}
+d.innerHTML=`<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#0c141d" stroke="#8fa0b2" stroke-width="2.5"/>${mk}<g class="jag"><path d="M22.6 27L24 7.5L25.4 27Z" fill="#6ec3ff"/></g><circle cx="24" cy="24" r="3" fill="#dfe8f0"/></svg><label><span>Força da refrigeração: <b></b></span><input type="range" min="0" max="100" value="50" aria-label="Força da refrigeração"></label>`;
+const i=d.querySelector('input'),b=d.querySelector('b'),g=d.querySelector('.jag'),f=()=>{const v=+i.value;jatoForca(v);b.textContent=v<20?'fraca':v<40?'baixa':v<=60?'normal':v<85?'forte':'máxima';g.style.transform='rotate('+(-126+252*v/100)+'deg)';i.setAttribute('aria-valuetext',b.textContent)};i.oninput=f;f();depois.insertAdjacentElement('afterend',d);return d}
+// abertura: frente de um torno CNC com as portas fechadas; ao iniciar o ciclo as portas correm e a camera entra
 const PT={el:null,fase:0,on:false,t:0,u:{x:0,y:0,s:1}};
 const PTSVG=(()=>{
 const F='M-900-700H1900V1515H-900ZM240 150V462H740V150Z',C='M96 92Q96 74 114 74H912Q930 74 930 92V606H96ZM240 150V462H740V150Z';
@@ -809,7 +818,7 @@ drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');demoAj(false);set
 fi.onchange=()=>{demoAj(false);setFile(fi.files[0])};
 function setFile(f){if(!f)return;FILE=f;$('#fn').textContent=f.name+' ('+(f.size/1048576).toFixed(2)+' MB)';$('#go').disabled=false}
 $('#mode').onchange=e=>{const L=e.target.value==='lathe';$('#lt').hidden=!L;$('#mt').hidden=L;$('#nn').checked=L};
-const DEMO={simSl:'150',simSz:'1',simGr:'10'};function demoAj(on){for(const k in DEMO){const e=$('#'+k);if(on)e.value=DEMO[k];else if(e.value===DEMO[k])e.value=''}SIM.lib=on?{5:{id:'drill_ind',d:10},7:{id:'groove',d:3}}:{}}
+const DEMO={simSl:'150',simSz:'1',simGr:'10'};function demoAj(on){for(const k in DEMO){const e=$('#'+k);if(on)e.value=DEMO[k];else if(e.value===DEMO[k])e.value=''}SIM.lib=on?{5:{id:'drill_solid',d:10},7:{id:'groove',d:3}}:{}}
 $('#ex').onclick=()=>{demoAj(true);$('#mode').value='lathe';$('#mode').onchange({target:$('#mode')});setFile(new File([SAMPLE_L],'exemplo.nc'));run()};
 $('#go').onclick=run;
 $('#dl').onclick=async()=>{if(!BLOB)return;
@@ -1280,7 +1289,7 @@ const TOOLCAT=[
  I:'S20R-SCLCR 09 · CCMT 09T308 · IC907',K:'A20R-SCLCR09 · CCMT09T308 · KCU10',dado:'Vc 160–240 m/min · f 0,08–0,2 · ap 0,3–2 mm'},
 {id:'drill_ind',g:'Furação',nome:'Broca de pontas intercambiáveis',model:'drill_ind',mode:'drill',rad:0,tipR:108,dia:1,dd:12,ins:'#d9b04a',
  I:'SUMOCHAM · DCM (pontas intercambiáveis)',K:'KSEM / KenTIP (pontas intercambiáveis)',dado:'Vc 120–200 m/min · f 0,06–0,2 mm/rot'},
-{id:'drill_solid',g:'Furação',nome:'Broca de metal duro inteiriço',model:'drill_solid',mode:'drill',rad:0,tipR:108,dia:1,dd:8,ins:'#d9b04a',
+{id:'drill_solid',g:'Furação',nome:'Broca helicoidal',model:'drill_solid',mode:'drill',rad:0,tipR:108,dia:1,dd:8,ins:'#d9b04a',
  I:'SCD (inteiriça de metal duro)',K:'HPX (inteiriça de metal duro)',dado:'Vc 80–140 m/min · f 0,05–0,15 mm/rot'},
 {id:'center',g:'Furação',nome:'Broca de centro 60° (forma A)',model:'center',mode:'drill',rad:0,tipR:108,dia:0,dd:3.15,ins:'#d9b04a',
  I:'Broca de centro 60° · metal duro',K:'Broca de centro 60° · metal duro',dado:'Vc 40–80 m/min · f 0,03–0,08 mm/rot'},
@@ -1537,32 +1546,32 @@ for(const q in S3.st){const o=S3.st[q],on=+q===tn;o.tag.material.emissive.set(on
 const mx=S3.tm.position.x,my=S3.tm.position.y;S3.car.position.x=mx+215;S3.col.position.set(mx+215,0,0);const top=my+70,bot=S3.car.position.y+30,hh=Math.max(40,top-bot);S3.col.scale.set(1,hh/100,1);S3.col.position.y=bot+hh/2;S3.cap.position.set(mx+215,top+8,0);
 if(S3.follow)S3.ct.target.lerp(new THREE.Vector3(zp,rp,0),.25)}
 // ---------- refrigeração e cavacos ----------
-const FXN=700,FXC=300,FXD=new THREE.Object3D();
+const FXN=4200,FXC=300,FXD=new THREE.Object3D();
 function s3FxInit(){if(S3.fx||!S3.sc)return;
 const pos=new Float32Array(FXN*3),col=new Float32Array(FXN*3),g=new THREE.BufferGeometry();for(let i=0;i<FXN;i++)pos[i*3+1]=-1e6;
 g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
 const cv=document.createElement('canvas');cv.width=cv.height=32;{const x=cv.getContext('2d'),gr=x.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,32,32)}
-const pts=new THREE.Points(g,new THREE.PointsMaterial({size:6,map:new THREE.CanvasTexture(cv),sizeAttenuation:true,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));pts.frustumCulled=false;S3.sc.add(pts);
+const pts=new THREE.Points(g,new THREE.PointsMaterial({size:9,map:new THREE.CanvasTexture(cv),sizeAttenuation:true,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));pts.frustumCulled=false;S3.sc.add(pts);
 const im=new THREE.InstancedMesh(new THREE.BoxGeometry(4.6,.6,1.6),new THREE.MeshStandardMaterial({color:0xffffff,metalness:.85,roughness:.35}),FXC);im.frustumCulled=false;
 const pal=[0xc3ccd6,0xd9b04a,0x8da2d8,0xb98a52].map(c=>new THREE.Color(c));
 FXD.position.set(0,-1e6,0);FXD.rotation.set(0,0,0);FXD.scale.setScalar(.0001);FXD.updateMatrix();
 for(let i=0;i<FXC;i++){im.setColorAt(i,pal[i%4]);im.setMatrixAt(i,FXD.matrix)}
-S3.sc.add(im);
+S3.sc.add(im);S3.jt=jatoCria(S3.sc);
 S3.fx={pts,im,pos,col,pv:new Float32Array(FXN*3),pl:new Float32Array(FXN),pt:new Float32Array(FXN*3),ps:new Uint8Array(FXN),pc:0,cp:new Float32Array(FXC*3),cv:new Float32Array(FXC*3),cr:new Float32Array(FXC*3),cw:new Float32Array(FXC*3),cl:new Float32Array(FXC),cc:0,ac:0,ak:0}}
-function s3FxClear(){const f=S3.fx;if(!f)return;f.pl.fill(0);f.cl.fill(0);f.col.fill(0);for(let i=0;i<FXN;i++)f.pos[i*3+1]=-1e6;
+function s3FxClear(){const f=S3.fx;if(!f)return;S3.jt.visible=false;f.pl.fill(0);f.cl.fill(0);f.col.fill(0);for(let i=0;i<FXN;i++)f.pos[i*3+1]=-1e6;
 f.pts.geometry.attributes.position.needsUpdate=true;f.pts.geometry.attributes.color.needsUpdate=true;
 FXD.position.set(0,-1e6,0);FXD.rotation.set(0,0,0);FXD.scale.setScalar(.0001);FXD.updateMatrix();for(let i=0;i<FXC;i++)f.im.setMatrixAt(i,FXD.matrix);f.im.instanceMatrix.needsUpdate=true}
 function s3Fx(p,dt){s3FxInit();const f=S3.fx;if(!f)return;
 if(!SIM.play){if(S3.fxT!==SIM.t){S3.fxT=SIM.t;s3FxClear()}S3.hit=false;S3.fxTxt='';return}
-S3.fxT=SIM.t;dt=Math.min(dt,.05);
+S3.fxT=SIM.t;dt=Math.min(dt,.05);S3.jt.visible=false;
 const D=SIM.data,cu=p&&p.t&&SIM.lib&&SIM.lib[p.t],e=cu&&TCAT[cu.id],cf=p&&p.t&&S3.cfg[p.t],feed=!!(p&&p.s.k==='f'&&!p.s.rt&&e&&cf);
 const coolOn=SIM.cool!==false,chipOn=SIM.chips!==false;let txt='';
 if(feed){const R=s3Rpm(p),sg=R&&R.rpm<0?-1:1,mode=cf.mode,ext=!!e.rad,hole=mode==='drill'||mode==='bore'||(mode==='thread'&&!ext),cx=p.z,cr=p.x/2;
-if(coolOn){txt=ext?'externa':'interna';f.ac+=dt*(ext?420:300);const ac=S3.st[p.t];let E=null;if(ext&&ac){S3.tm.updateMatrixWorld(true);E=ac.tool.localToWorld(NZ.clone())}
+if(coolOn){txt=ext?'externa':'interna';f.ac+=dt*(ext?1500:1100)*JF;const ac=S3.st[p.t];let E=null;if(ext&&ac){S3.tm.updateMatrixWorld(true);E=ac.tool.localToWorld(NZ.clone());jatoPoe(S3.jt,E,new THREE.Vector3(cx,cr+.5,0),2.4*Math.pow(JF,.75),4.7*Math.pow(JF,.8),3.2/JF,performance.now()/1000)}
 while(f.ac>=1){f.ac--;const i=f.pc++%FXN,a=i*3;
 if(ext&&E){const dx=cx-E.x,dy=cr+5-E.y,dz=-E.z,L=Math.hypot(dx,dy,dz)||1,v=380*(.94+Math.random()*.12);f.pos[a]=E.x;f.pos[a+1]=E.y;f.pos[a+2]=E.z;f.pv[a]=dx/L*v+(Math.random()-.5)*14;f.pv[a+1]=dy/L*v+(Math.random()-.5)*14;f.pv[a+2]=dz/L*v+(Math.random()-.5)*14;f.pt[a]=cx;f.pt[a+1]=cr;f.pt[a+2]=0}
 else{const v=150+Math.random()*170,inH=cx<=D.stock.zt,an=Math.random()*6.283,rr=Math.random()*Math.max(1.5,mode==='drill'?(cf.d||6)/2:cr);f.pos[a]=inH?D.stock.zt+1.5:cx;f.pos[a+1]=inH?Math.cos(an)*rr:cr;f.pos[a+2]=inH?Math.sin(an)*rr:0;f.pv[a]=v;f.pv[a+1]=(Math.random()-.4)*.5*v;f.pv[a+2]=(Math.random()-.5)*.5*v;f.pt[a]=1e9;f.pt[a+1]=0;f.pt[a+2]=0}
-f.pl[i]=.75;f.ps[i]=0}}
+f.pl[i]=.75;f.ps[i]=0;if(ext&&E&&Math.random()<.72){f.ps[i]=1;f.pl[i]=.3+Math.random()*.4;const an=Math.random()*6.283,v=(70+Math.random()*190)*Math.sqrt(JF);f.pos[a]=cx+(Math.random()-.5)*5;f.pos[a+1]=cr+1.5;f.pos[a+2]=(Math.random()-.5)*5;f.pv[a]=Math.cos(an)*v;f.pv[a+1]=(60+Math.random()*190)*Math.sqrt(JF);f.pv[a+2]=Math.sin(an)*v}}}
 if(chipOn&&(S3.hit||mode==='thread')){f.ak+=dt*(mode==='thread'?25:mode==='groove'?55:mode==='drill'?85:70);
 while(f.ak>=1){f.ak--;const i=f.cc++%FXC,a=i*3;
 if(hole){const an=Math.random()*6.283,rr=mode==='drill'?Math.random()*Math.max(2,(cf.d||6)/2):cr;f.cp[a]=D.stock.zt+2+Math.random()*4;f.cp[a+1]=Math.cos(an)*rr;f.cp[a+2]=Math.sin(an)*rr;f.cv[a]=90+Math.random()*190;f.cv[a+1]=(Math.random()-.5)*120;f.cv[a+2]=(Math.random()-.5)*120}
@@ -1674,7 +1683,7 @@ document.querySelectorAll('#vsw button').forEach(b=>b.onclick=()=>showView(b.dat
 document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{S3.view=b.dataset.cam;S3.fitDone=false;if(SIM.data)simDraw()});
 $('#s3Follow').onchange=e=>{S3.follow=e.target.checked;if(!S3.follow)S3.fitDone=true;simDraw()};
 for(const id of['#s3Path','#s3Mach','#s3Axes'])$(id).onchange=()=>simDraw();
-for(const[id,k,t,on,off]of[['#s3Cool','cool','Refrigeração','ligada','desligada'],['#s3Chip','chips','Cavacos','ligados','desligados']]){const b=$(id);b.onclick=()=>{SIM[k]=SIM[k]===false;const v=SIM[k]!==false;b.setAttribute('aria-pressed',String(v));b.textContent=t+': '+(v?on:off);if(typeof s3FxClear==='function')s3FxClear()}}
+if(EMB)jatoMed($('#s3Cool'));for(const[id,k,t,on,off]of[['#s3Cool','cool','Refrigeração','ligada','desligada'],['#s3Chip','chips','Cavacos','ligados','desligados']]){const b=$(id);b.onclick=()=>{SIM[k]=SIM[k]===false;const v=SIM[k]!==false;b.setAttribute('aria-pressed',String(v));b.textContent=t+': '+(v?on:off);if(typeof s3FxClear==='function')s3FxClear()}}
 document.querySelectorAll('[data-fit]').forEach(b=>b.addEventListener('click',()=>{S3.fitDone=false}));
 SIM.v3=S3.ok;if(!S3.ok){document.querySelector('#vsw [data-v="3"]').hidden=true;showView('2')}else showView('3')})();
 
@@ -1728,5 +1737,5 @@ dz.onclick=()=>nf.click();dz.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.pr
 dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');arq(e.dataTransfer.files[0])};
 el('ngo').onclick=()=>ler(el('npaste').value,'programa colado');el('nex').onclick=()=>{el('npaste').value='';ler(SAMPLE_L,'exemplo.nc',1)};
 addEventListener('load',()=>setTimeout(()=>ler(SAMPLE_L,'exemplo.nc',1),200))}</script>
-<style>.porta{position:absolute;inset:0;z-index:5;overflow:hidden;border-radius:12px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.porta:active{cursor:grabbing}.porta .pcam,.porta .pusr{position:absolute;inset:0;transform-origin:0 0}.simcv:has(.porta) .hud{visibility:hidden}.porta .pbot{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}.porta .pbot button{min-height:42px;min-width:42px;padding:0 13px;border-radius:9px;border:1px solid #ffffff40;background:#0c141dd9;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}.porta .pbot button:hover{background:#1d3350}.porta .pzm,.porta .pzp{font-size:20px!important;padding:0!important}.porta .ppula[hidden]{display:none}.porta svg{display:block}.porta .bt{transform-box:fill-box;transform-origin:center}</style>
+<style>.jmed{display:flex;align-items:center;gap:10px;padding:3px 14px 3px 5px;border:1px solid #2c4058;border-radius:12px;background:#101a26;color:#dce5ee}.jmed label{display:grid;gap:2px;font-size:13px;margin:0}.jmed input{width:170px;min-height:22px;accent-color:#6ec3ff;padding:0;margin:0}.jmed .jag{transform-origin:24px 24px;transition:transform .25s}.porta{position:absolute;inset:0;z-index:5;overflow:hidden;border-radius:12px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.porta:active{cursor:grabbing}.porta .pcam,.porta .pusr{position:absolute;inset:0;transform-origin:0 0}.simcv:has(.porta) .hud{visibility:hidden}.porta .pbot{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}.porta .pbot button{min-height:42px;min-width:42px;padding:0 13px;border-radius:9px;border:1px solid #ffffff40;background:#0c141dd9;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}.porta .pbot button:hover{background:#1d3350}.porta .pzm,.porta .pzp{font-size:20px!important;padding:0!important}.porta .ppula[hidden]{display:none}.porta svg{display:block}.porta .bt{transform-box:fill-box;transform-origin:center}</style>
 <style>.emb .simcv::after,.emb .cvw::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:12px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27340%27%20height%3D%27220%27%3E%3Cg%20fill%3D%27%23fff%27%20fill-opacity%3D%270.11%27%20font-family%3D%27Arial%27%20font-weight%3D%27700%27%20font-size%3D%2734%27%3E%3Ctext%20x%3D%27170%27%20y%3D%27110%27%20text-anchor%3D%27middle%27%20transform%3D%27rotate%28-22%20170%20110%29%27%3EGustavo%20Gois%3C/text%3E%3C/g%3E%3C/svg%3E")}.emb .cwb,.emb #kcode,.emb pre{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27250%27%20height%3D%27130%27%3E%3Cg%20fill%3D%27%23fff%27%20fill-opacity%3D%270.07%27%20font-family%3D%27Arial%27%20font-weight%3D%27700%27%20font-size%3D%2722%27%3E%3Ctext%20x%3D%27125%27%20y%3D%2765%27%20text-anchor%3D%27middle%27%20transform%3D%27rotate%28-22%20125%2065%29%27%3EGustavo%20Gois%3C/text%3E%3C/g%3E%3C/svg%3E")}#s3hud,#khud{z-index:2}</style>

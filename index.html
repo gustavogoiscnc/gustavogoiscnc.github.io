@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Gustavo Gois, usinagem CNC e CAM</title>
-<meta name="claude:search" content="Currículo interativo de Gustavo Gois, analista de suporte técnico pleno em CAM. A primeira tela traz a experiência em abas, uma por cargo, e abaixo há um conversor de torno para Fanuc e um simulador de laser 6 eixos para tubo, que rodam no navegador. Inclui certificados da Dassault Systèmes e do SENAI, projetos em 3D, simulações em vídeo, formação e contato.">
-<meta name="description" content="Currículo interativo de Gustavo Gois: usinagem CNC, programação CAM e conversores de programa CNC para testar no navegador.">
+<meta name="claude:search" content="Currículo interativo de Gustavo Gois, analista de suporte técnico pleno em CAM. A primeira tela traz a experiência em abas, uma por cargo, e abaixo há simuladores de torno CNC com ferramenta acionada, fresa 3 eixos e laser 6 eixos para tubo, que rodam no navegador. Inclui certificados da Dassault Systèmes e do SENAI, projetos em 3D, simulações em vídeo, formação e contato.">
+<meta name="description" content="Currículo interativo de Gustavo Gois: usinagem CNC, programação CAM e simuladores de máquina CNC para testar no navegador.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -28,7 +28,7 @@ h2{font-size:clamp(34px,5vw,50px)}h3{font-size:26px;font-weight:600}p{margin:0}a
 .top b{font:700 24px "Barlow Condensed",Arial,sans-serif;margin-right:auto;white-space:nowrap}.top a{text-decoration:none;font-weight:500;padding:12px 0}.top a:hover{color:var(--ac)}
 @media(max-width:820px){.top .n{display:none}}
 </style>
-<header class="top"><nav class="w" aria-label="Menu"><b>Gustavo Gois</b><a class="n" href="#carreira">Carreira</a><a href="#conversores">Conversores</a><a class="n" href="#projetos">Projetos</a><a class="n" href="#simulacoes">Simulações</a><a class="n" href="#formacao">Formação</a><a class="n" href="#certificacoes" hidden>Certificações</a><a href="#contato">Contato</a></nav></header>
+<header class="top"><nav class="w" aria-label="Menu"><b>Gustavo Gois</b><a class="n" href="#carreira">Carreira</a><a href="#conversores">Máquinas</a><a class="n" href="#projetos">Projetos</a><a class="n" href="#simulacoes">Simulações</a><a class="n" href="#formacao">Formação</a><a class="n" href="#certificacoes" hidden>Certificações</a><a href="#contato">Contato</a></nav></header>
 
 <style>
 .hero{padding-block:56px 0}.hero .t{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;align-items:center}
@@ -46,7 +46,7 @@ h2{font-size:clamp(34px,5vw,50px)}h3{font-size:26px;font-weight:600}p{margin:0}a
 <div class="w t"><img src="perfil.jpg" alt="Foto de Gustavo Gois"><div><h1>Gustavo de Sousa Gois</h1>
 <p class="pa">Analista de Suporte Técnico Pleno em CAM</p>
 <p class="lead">Programo CAM para torno, fresa, laser e eletroerosão e dou suporte técnico a clientes. Vim do chão de fábrica: comecei como aprendiz, passei pela operação e fui torneiro CNC. Também criei ferramentas de programa CNC que você pode testar nesta página.</p>
-<div class="b"><a class="bt p" href="#conversores">Testar os conversores</a><button class="bt" id="imp" type="button">Imprimir currículo</button></div></div></div>
+<div class="b"><a class="bt p" href="#conversores">Testar as máquinas</a><button class="bt" id="imp" type="button">Imprimir currículo</button></div></div></div>
 <div id="carreira"><div class="w"><h2>Minha experiência</h2><div class="et" id="et"></div></div><div id="job" aria-live="polite"><div class="w" id="jw"></div></div></div>
 <div id="todos" class="w"></div>
 </div>
@@ -65,11 +65,11 @@ h2{font-size:clamp(34px,5vw,50px)}h3{font-size:26px;font-weight:600}p{margin:0}a
 </style>
 <section id="conversores"><div class="w"><h2>Mexa nas máquinas</h2><p class="lead">São ferramentas reais, rodando dentro da página. Abra uma, dê play na simulação ou solte um programa seu.</p>
 <div class="ab">
-<button type="button" data-c="torno" aria-pressed="false"><img src="tela-torno.jpg" alt="Simulação 3D do torno no conversor"><span><b>Torno: ponto a ponto para ciclo Fanuc</b>Recebe um programa só com G0 e G1 e devolve com G71, G70, G94, G75 e furação, no padrão Fanuc 0i-TD. A simulação mostra o programa já convertido, em 2D e 3D.<br><em>Abrir o conversor de torno</em></span></button>
+<button type="button" data-c="torno" aria-pressed="false"><img src="tela-torno.jpg" alt="Torno CNC usinando um eixo em 3D"><span><b>Torno CNC: ferramenta acionada</b>Lê programa Fanuc e usina um eixo em 3D, com torneamento, canais, rosca, chaveta, rasgos helicoidais, facetado e sextavado em G12.1, com a placa girando no eixo C.<br><em>Abrir o torno</em></span></button>
 <button type="button" data-c="fresa" aria-pressed="false"><img src="tela-fresa.jpg" alt="Centro de usinagem de 3 eixos acabando a cavidade de um molde"><span><b>Fresa 3 eixos: molde completo</b>Lê programa Fanuc e usina a peça em 3D, com troca de ferramenta, ciclos fixos, compensação de raio e aviso de G0 dentro do material.<br><em>Abrir o centro de usinagem</em></span></button>
 <button type="button" data-c="laser" aria-pressed="false"><img src="tela-laser.jpg" alt="Máquina laser de 6 eixos cortando um tubo"><span><b>Laser 6 eixos: corte de tubo</b>Lê o código CNC e simula a máquina em 3D, com o cabeçote A/B e a placa girando o tubo no eixo C.<br><em>Abrir a máquina de 6 eixos</em></span></button>
 </div>
-<div id="pal" hidden><div class="bar"><p id="dica"></p><a id="cheia" target="_blank" rel="noopener">Abrir em tela cheia</a><button type="button" id="fecha">Fechar</button></div><iframe id="fr" title="Conversor" allow="clipboard-write; fullscreen"></iframe></div>
+<div id="pal" hidden><div class="bar"><p id="dica"></p><a id="cheia" target="_blank" rel="noopener">Abrir em tela cheia</a><button type="button" id="fecha">Fechar</button></div><iframe id="fr" title="Simulador" allow="clipboard-write; fullscreen"></iframe></div>
 <p class="nota">Idealizei as ferramentas a partir da rotina de usinagem e desenvolvi com apoio de inteligência artificial. O arquivo que você abre fica no seu navegador, não vai para nenhum servidor. Confira sempre o programa antes de rodar na máquina.</p>
 </div></section>
 
@@ -141,7 +141,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 const T={torno:['conversor-torno.html','Um exemplo já está rodando. Arraste para girar a máquina, ou solte um programa NC seu.'],fresa:['simulador-fresa.html','Um molde de garrafa está sendo usinado do bruto ao acabamento. Arraste para girar, ou solte um programa Fanuc seu.'],laser:['conversor-laser.html','Um tubo de exemplo já está sendo cortado. Arraste para girar a máquina, ou solte um programa NC seu.']};
 const cs=document.querySelectorAll('.ab button');
-cs.forEach(b=>b.addEventListener('click',()=>{const t=T[b.dataset.c];cs.forEach(o=>o.setAttribute('aria-pressed',o===b));$('dica').textContent=t[1];$('cheia').href=t[0]+'?v=28#site';$('fr').src=t[0]+'?v=28#site';$('pal').hidden=false;$('pal').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}));
+cs.forEach(b=>b.addEventListener('click',()=>{const t=T[b.dataset.c];cs.forEach(o=>o.setAttribute('aria-pressed',o===b));$('dica').textContent=t[1];$('cheia').href=t[0]+'?v=32#site';$('fr').src=t[0]+'?v=32#site';$('pal').hidden=false;$('pal').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}));
 $('fecha').addEventListener('click',()=>{$('pal').hidden=true;$('fr').src='about:blank';cs.forEach(o=>o.setAttribute('aria-pressed',false))});
 
 const PJ=[['Peão de xadrez','peao-3d','peao-desenho','Modelado no SolidWorks para praticar design paramétrico e modelagem 3D, com proporções precisas e superfícies suaves. Usa operações de revolução e fillet.'],['Eixo com rosca externa','eixo-3d','eixo-desenho','Modelado no NX a partir de especificações técnicas detalhadas, para garantir encaixe e funcionamento em um sistema mecânico.'],['Peça modelo','peca-modelo-3d','peca-modelo-desenho','Exemplo de furação e fresagem, com espelhamento e esboço para otimizar a modelagem paramétrica.'],['Design multidimensional','peca-cortada-3d','peca-cortada-desenho','Peça com furação e fresagem, apresentada inteira e em corte para mostrar o interior.','peca-cortada-secao']];
