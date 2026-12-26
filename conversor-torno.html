@@ -261,12 +261,12 @@ code{font:12px "IBM Plex Mono",monospace;background:var(--bg);padding:1px 5px;bo
 const $=s=>document.querySelector(s);
 let FILE=null,BLOB=null,GN={ok:0,dr:0,g94:0,no:[]};
 const SAMPLE_L=`O1000;
-(PECA DEMONSTRATIVA - EIXO M20X2.5);
+(EIXO M20X2.5 - TORNO COM ACIONADA E EIXO C);
 (BRUTO D50 X 150);
-G17 G21 G40 G90 G95;
+G21 G40 G90 G95;
 G0 X250 Z250 T00;
 T0101 (TORNEAMENTO EXTERNO);
-G97 S1200 M3;
+G97 S2000 M3;
 G0 X54. Z3.;
 Z0.;
 G1 X-1.6 F.2;
@@ -284,20 +284,20 @@ G1 Z-77.9 F.25;
 X41.4 Z-77.7;
 G0 Z2.;
 G0 X38.;
-G1 Z-47.6 F.25;
-X38.4 Z-47.4;
+G1 Z-55.983 F.25;
+X38.4 Z-55.783;
 G0 Z2.;
 G0 X35.;
-G1 Z-44.6 F.25;
-X35.4 Z-44.4;
+G1 Z-53.483 F.25;
+X35.4 Z-53.283;
 G0 Z2.;
 G0 X32.;
-G1 Z-41.6 F.25;
-X32.4 Z-41.4;
+G1 Z-50.983 F.25;
+X32.4 Z-50.783;
 G0 Z2.;
 G0 X29.;
-G1 Z-38.6 F.25;
-X29.4 Z-38.4;
+G1 Z-48.483 F.25;
+X29.4 Z-48.283;
 G0 Z2.;
 G0 X26.;
 G1 Z-23.9 F.25;
@@ -321,8 +321,8 @@ X20. Z-2.;
 Z-24.;
 X26.;
 X28. Z-25.;
-Z-38.;
-X40. Z-50.;
+Z-48.;
+X40. Z-58.;
 Z-78.;
 X44.;
 X46. Z-79.;
@@ -368,9 +368,9 @@ Z-23.;
 G1 X16.;
 G0 X44.;
 (3 CANAIS IGUAIS);
-G0 Z-56.;
+G0 Z-62.;
 G75 R0.5;
-G75 X32. Z-70. P2000 Q7000 F0.08;
+G75 X32. Z-74. P2000 Q6000 F0.08;
 (CANAL LARGO);
 G0 X50.;
 Z-88.;
@@ -381,14 +381,371 @@ G1 X40.;
 Z-88. F.1;
 G0 X55.;
 G0 X250 Z250 T00;
-T0909 (ROSCA EXTERNA M20X2.5);
-G97 S700 M3;
+T0404 (ROSCA EXTERNA M20X2.5);
+G97 S300 M3;
 G0 X24. Z6.;
 G76 P010060 Q100 R0.05;
 G76 X16.933 Z-21.5 P1534 Q400 F2.5;
 G0 X30. Z6.;
 G0 X250 Z250 T00;
 M5;
+T1111 (FRESA TOPO D8 ACIONADA - CHAVETA);
+M18 (LIGA EIXO C);
+G0 C0.;
+G90 G94;
+G97 S2500 M13;
+G0 X34. Z-31.;
+(PASSES DE 0.5 MM);
+G1 X27. F60;
+Z-41. F150;
+G1 X26. F60;
+Z-31. F150;
+G1 X25. F60;
+Z-41. F150;
+G1 X24. F60;
+Z-31. F150;
+G1 X23. F60;
+Z-41. F150;
+G1 X22. F60;
+Z-31. F150;
+G1 X21. F60;
+Z-41. F150;
+G1 X20. F60;
+Z-31. F150;
+G0 X40.;
+M15 (PARA ACIONADA);
+M19 (DESLIGA EIXO C);
+G95;
+G0 X250 Z250 T00;
+T0808 (FRESA TOPO D3 ACIONADA - 4 RASGOS HELICOIDAIS);
+M18 (LIGA EIXO C);
+G0 C45.;
+G90 G94;
+G97 S4500 M13;
+G0 X30. Z-28.;
+(RASGO 1);
+G0 Z-28. C45.;
+G1 X27. F60;
+Z-45. C115. F150;
+X26. F60;
+Z-28. C45. F150;
+X25. F60;
+Z-45. C115. F150;
+G0 X30.;
+(RASGO 2);
+G0 Z-28. C95.;
+G1 X27. F60;
+Z-45. C165. F150;
+X26. F60;
+Z-28. C95. F150;
+X25. F60;
+Z-45. C165. F150;
+G0 X30.;
+(RASGO 3);
+G0 Z-28. C145.;
+G1 X27. F60;
+Z-45. C215. F150;
+X26. F60;
+Z-28. C145. F150;
+X25. F60;
+Z-45. C215. F150;
+G0 X30.;
+(RASGO 4);
+G0 Z-28. C195.;
+G1 X27. F60;
+Z-45. C265. F150;
+X26. F60;
+Z-28. C195. F150;
+X25. F60;
+Z-45. C265. F150;
+G0 X30.;
+G0 X40.;
+M15 (PARA ACIONADA);
+M19 (DESLIGA EIXO C);
+G95;
+G0 X250 Z250 T00;
+T1010 (FRESA D0.8 ACIONADA - GRAVACAO DO NOME);
+M18 (LIGA EIXO C);
+G0 C-58.;
+G90 G94;
+G97 S5000 M13;
+G0 X30. Z-46.;
+G0 Z-44.10 C-52.11;
+G1 X27.4 F40;
+Z-44.50 C-49.34 F200;
+Z-45.10 C-48.79;
+Z-45.70 C-50.63;
+Z-46.10 C-55.24;
+C-60.76;
+Z-45.70 C-65.37;
+Z-45.10 C-67.21;
+Z-44.50 C-66.29;
+Z-44.10 C-63.52;
+C-58.92;
+Z-45.00;
+G0 X30.;
+G0 Z-43.40 C-48.79;
+G1 X27.4 F40;
+C-61.68 F200;
+Z-43.10 C-65.73;
+Z-42.40 C-67.21;
+Z-41.70 C-65.73;
+Z-41.40 C-61.68;
+C-48.79;
+G0 X30.;
+G0 Z-38.70 C-51.55;
+G1 X27.4 F40;
+Z-39.20 C-49.16 F200;
+Z-39.90 C-48.79;
+Z-40.50 C-50.63;
+Z-40.70 C-53.76;
+Z-40.40 C-56.53;
+Z-39.70 C-58.00;
+Z-39.00 C-59.47;
+Z-38.70 C-62.42;
+Z-38.90 C-65.37;
+Z-39.50 C-67.21;
+Z-40.20 C-66.84;
+Z-40.70 C-64.26;
+G0 X30.;
+G0 Z-38.00 C-48.79;
+G1 X27.4 F40;
+Z-36.00 F200;
+G0 X30.;
+G0 Z-37.00 C-48.79;
+G1 X27.4 F40;
+C-67.21 F200;
+G0 X30.;
+G0 Z-35.30 C-67.21;
+G1 X27.4 F40;
+Z-34.30 C-48.79 F200;
+Z-33.30 C-67.21;
+G0 X30.;
+G0 Z-34.90 C-59.84;
+G1 X27.4 F40;
+Z-33.70 F200;
+G0 X30.;
+G0 Z-32.60 C-48.79;
+G1 X27.4 F40;
+Z-31.60 C-67.21 F200;
+Z-30.60 C-48.79;
+G0 X30.;
+G0 Z-28.90 C-48.79;
+G1 X27.4 F40;
+Z-29.50 C-50.27 F200;
+Z-29.90 C-54.69;
+C-61.31;
+Z-29.50 C-65.73;
+Z-28.90 C-67.21;
+Z-28.30 C-65.73;
+Z-27.90 C-61.31;
+C-54.69;
+Z-28.30 C-50.27;
+Z-28.90 C-48.79;
+G0 X30.;
+G0 X40.;
+M15 (PARA ACIONADA);
+M19 (DESLIGA EIXO C);
+G95;
+G0 X250 Z250 T00;
+T0909 (FRESA TOPO D10 ACIONADA FRONTAL - 2 FACETADOS);
+M18 (LIGA EIXO C);
+G0 C0.;
+G90 G94;
+G97 S2000 M13;
+G0 X40. Z3.;
+(FACETADO EM C0 - PASSES DE 0.5 MM);
+G0 C0.;
+G12.1 (LIGA INTERPOLACAO POLAR);
+G40 G1 X0. C0. F1000 (CENTRO DO FURO);
+G41 X19. C12. F1000 (SOBE COMPENSANDO);
+Z-12.;
+C-12. F300;
+Z3. F1000 (SAI NA FACE);
+G40 X0. C0. (DESCOMPENSA NO CENTRO);
+G41 X18. C12. F1000 (SOBE COMPENSANDO);
+Z-12.;
+C-12. F300;
+Z3. F1000 (SAI NA FACE);
+G40 X0. C0. (DESCOMPENSA NO CENTRO);
+G41 X17. C12. F1000 (SOBE COMPENSANDO);
+Z-12.;
+C-12. F300;
+Z3. F1000 (SAI NA FACE);
+G40 X0. C0. (DESCOMPENSA NO CENTRO);
+G41 X16. C12. F1000 (SOBE COMPENSANDO);
+Z-12.;
+C-12. F300;
+Z3. F1000 (SAI NA FACE);
+G40 X0. C0. (DESCOMPENSA NO CENTRO);
+X40. C0.;
+G13.1 (DESLIGA POLAR);
+(FACETADO EM C180 - PASSES DE 0.5 MM);
+G0 C180.;
+G12.1 (LIGA INTERPOLACAO POLAR);
+G40 G1 X0. C0. F1000 (CENTRO DO FURO);
+G41 X19. C12. F1000 (SOBE COMPENSANDO);
+Z-12.;
+C-12. F300;
+Z3. F1000 (SAI NA FACE);
+G40 X0. C0. (DESCOMPENSA NO CENTRO);
+G41 X18. C12. F1000 (SOBE COMPENSANDO);
+Z-12.;
+C-12. F300;
+Z3. F1000 (SAI NA FACE);
+G40 X0. C0. (DESCOMPENSA NO CENTRO);
+G41 X17. C12. F1000 (SOBE COMPENSANDO);
+Z-12.;
+C-12. F300;
+Z3. F1000 (SAI NA FACE);
+G40 X0. C0. (DESCOMPENSA NO CENTRO);
+G41 X16. C12. F1000 (SOBE COMPENSANDO);
+Z-12.;
+C-12. F300;
+Z3. F1000 (SAI NA FACE);
+G40 X0. C0. (DESCOMPENSA NO CENTRO);
+X40. C0.;
+G13.1 (DESLIGA POLAR);
+M15 (PARA ACIONADA);
+M19 (DESLIGA EIXO C);
+G95;
+G0 X250 Z250 T00;
+T1212 (FRESA TOPO D4 ACIONADA FRONTAL - SEXTAVADO 12);
+M18 (LIGA EIXO C);
+G0 C0.;
+G90 G94;
+G97 S4000 M13;
+G0 X40. Z3.;
+G12.1 (LIGA INTERPOLACAO POLAR);
+G40 G1 X0. C0. F1000 (CENTRO DO FURO);
+(PASSES DE 0.5 MM);
+Z-0.5 F1000;
+G41 X0. C6. F200 (SOBE COMPENSANDO);
+X-6.928;
+X-13.856 C0.;
+X-6.928 C-6.;
+X6.928;
+X13.856 C0.;
+X6.928 C6.;
+X0.;
+G40 X0. C0. F1000 (DESCOMPENSA NO CENTRO);
+Z-1. F1000;
+G41 X0. C6. F200 (SOBE COMPENSANDO);
+X-6.928;
+X-13.856 C0.;
+X-6.928 C-6.;
+X6.928;
+X13.856 C0.;
+X6.928 C6.;
+X0.;
+G40 X0. C0. F1000 (DESCOMPENSA NO CENTRO);
+Z-1.5 F1000;
+G41 X0. C6. F200 (SOBE COMPENSANDO);
+X-6.928;
+X-13.856 C0.;
+X-6.928 C-6.;
+X6.928;
+X13.856 C0.;
+X6.928 C6.;
+X0.;
+G40 X0. C0. F1000 (DESCOMPENSA NO CENTRO);
+Z-2. F1000;
+G41 X0. C6. F200 (SOBE COMPENSANDO);
+X-6.928;
+X-13.856 C0.;
+X-6.928 C-6.;
+X6.928;
+X13.856 C0.;
+X6.928 C6.;
+X0.;
+G40 X0. C0. F1000 (DESCOMPENSA NO CENTRO);
+Z-2.5 F1000;
+G41 X0. C6. F200 (SOBE COMPENSANDO);
+X-6.928;
+X-13.856 C0.;
+X-6.928 C-6.;
+X6.928;
+X13.856 C0.;
+X6.928 C6.;
+X0.;
+G40 X0. C0. F1000 (DESCOMPENSA NO CENTRO);
+Z-3. F1000;
+G41 X0. C6. F200 (SOBE COMPENSANDO);
+X-6.928;
+X-13.856 C0.;
+X-6.928 C-6.;
+X6.928;
+X13.856 C0.;
+X6.928 C6.;
+X0.;
+G40 X0. C0. F1000 (DESCOMPENSA NO CENTRO);
+Z-3.5 F1000;
+G41 X0. C6. F200 (SOBE COMPENSANDO);
+X-6.928;
+X-13.856 C0.;
+X-6.928 C-6.;
+X6.928;
+X13.856 C0.;
+X6.928 C6.;
+X0.;
+G40 X0. C0. F1000 (DESCOMPENSA NO CENTRO);
+Z-4. F1000;
+G41 X0. C6. F200 (SOBE COMPENSANDO);
+X-6.928;
+X-13.856 C0.;
+X-6.928 C-6.;
+X6.928;
+X13.856 C0.;
+X6.928 C6.;
+X0.;
+G40 X0. C0. F1000 (DESCOMPENSA NO CENTRO);
+Z-4.5 F1000;
+G41 X0. C6. F200 (SOBE COMPENSANDO);
+X-6.928;
+X-13.856 C0.;
+X-6.928 C-6.;
+X6.928;
+X13.856 C0.;
+X6.928 C6.;
+X0.;
+G40 X0. C0. F1000 (DESCOMPENSA NO CENTRO);
+Z-5. F1000;
+G41 X0. C6. F200 (SOBE COMPENSANDO);
+X-6.928;
+X-13.856 C0.;
+X-6.928 C-6.;
+X6.928;
+X13.856 C0.;
+X6.928 C6.;
+X0.;
+G40 X0. C0. F1000 (DESCOMPENSA NO CENTRO);
+Z-5.5 F1000;
+G41 X0. C6. F200 (SOBE COMPENSANDO);
+X-6.928;
+X-13.856 C0.;
+X-6.928 C-6.;
+X6.928;
+X13.856 C0.;
+X6.928 C6.;
+X0.;
+G40 X0. C0. F1000 (DESCOMPENSA NO CENTRO);
+Z-6. F1000;
+G41 X0. C6. F200 (SOBE COMPENSANDO);
+X-6.928;
+X-13.856 C0.;
+X-6.928 C-6.;
+X6.928;
+X13.856 C0.;
+X6.928 C6.;
+X0.;
+G40 X0. C0. F1000 (DESCOMPENSA NO CENTRO);
+Z3. F1000;
+X40. C0.;
+G13.1 (DESLIGA POLAR);
+M15 (PARA ACIONADA);
+M19 (DESLIGA EIXO C);
+G95;
+G0 X250 Z250 T00;
 M30;`;
 const drop=$('#drop'),fi=$('#file');
 drop.onclick=()=>fi.click();
@@ -417,7 +774,7 @@ if(f==null||zf>=z0)return null;
 const q=r.length>1?z0-r[0].z:0;
 return ['G0 X0 Z'+fmt(z0),(q?'G83':'G81')+' Z'+fmt(zf)+(q?' Q'+Math.round(q*1000):'')+' F'+fmt(f),'G80']}
 
-function latheBody(op,o,id){
+function latheBody(op,o,id){if(op.body.some(l=>/\bM1[348]\b/.test(l)))return null;
 const fmt=v=>{let s=v.toFixed(o.dec);if(s.includes('.'))s=s.replace(/0+$/,'');if(s==='-0.')s='0.';return s};
 const bad=w=>{GN.no.push((op.name||'op')+': '+w);return null};
 const re=/^(G0|G1)?\s*(?:X(-?[\d.]+))?\s*(?:Z(-?[\d.]+))?\s*(?:F([\d.]+))?$/;
@@ -676,15 +1033,32 @@ return pts}
 function simBuild(txt,ui){
 const L=[],lines=txt.split(/\r?\n/);
 lines.forEach((s,i)=>{const c=simClean(s);if(c)L.push({w:simWords(c),ln:i+1})});
-const segs=[],evs=[],tcs=[],skip=new Set(),par={};let cx=null,cz=null,g=0,tool=0,prof=null,cyc0=null,sp={mode:97,s:0,lim:0,dir:null};
+const segs=[],evs=[],tcs=[],skip=new Set(),par={};let cx=null,cz=null,g=0,tool=0,prof=null,cyc0=null,sp={mode:97,s:0,lim:0,dir:null,live:0,cax:false},cP=0,cN=0,pol=false,pu=0,pv=0,pid=0,pb=0,pf=0,pc=40,pr=0,pb0=[];
 const byN=(n,from)=>{for(let i=from;i<L.length;i++)if(L[i].w.N===n)return i;for(let i=0;i<from;i++)if(L[i].w.N===n)return i;return -1};
-const add=(x0,z0,x1,z1,k,ln,c)=>{if(segs.length<80000&&(Math.abs(x1-x0)>1e-9||Math.abs(z1-z0)>1e-9))segs.push({x0,z0,x1,z1,k,t:tool,ln,c:!!c,rt:c===2,sp})};
+function pfim(){const L=pb0;pb0=[];if(!L.length)return;
+// centro da fresa: G41 a esquerda, G42 a direita do percurso; entrada, saida e cantos usam o movimento seguinte
+const n=L.length,P=[{u:pu,v:pv},...L],of=(i,s)=>{let j=i;while(j<=n&&P[j].k!==40&&Math.hypot(P[j].u-P[j-1].u,P[j].v-P[j-1].v)<1e-6)j++;if(j>n||P[j].k===40)return null;const x=P[j].u-P[j-1].u,y=P[j].v-P[j-1].v,l=Math.hypot(x,y);return[-y/l*pr*s,x/l*pr*s]};
+const Q=[[pu,pv]];for(let i=1;i<=n;i++){const q=P[i],s=q.k===41?1:q.k===42?-1:0;let o=[0,0];if(s&&i>1&&P[i-1].k===q.k&&Math.hypot(q.u-P[i-1].u,q.v-P[i-1].v)<1e-6){const a=Q[i-1];o=[a[0]-P[i-1].u,a[1]-P[i-1].v]}else if(s){const en=i===1||P[i-1].k===40||P[i-1].k===undefined,nx=i<n&&P[i+1].k!==40?of(i+1,s):null,at=en?null:of(i,s);
+if(at&&nx){const d=1+(at[0]*nx[0]+at[1]*nx[1])/(pr*pr||1);o=d>.2?[(at[0]+nx[0])/d,(at[1]+nx[1])/d]:at}else o=nx||at||[0,0]}Q.push([q.u+o[0],q.v+o[1]])}
+const D=Math.PI/180,cb=Math.cos(pb*D),sb=Math.sin(pb*D);
+for(let i=0;i<n;i++){const m=L[i],A0=Q[i],B0=Q[i+1],pts=[A0];if(m.g>=2)for(const q of simArc(2*A0[1],A0[0],2*B0[1],B0[0],m.g===2,m.R,m.J,m.I))pts.push([q[1],q[0]/2]);else pts.push(B0);
+const nt=pts.length-1;for(let a=0;a<nt;a++){const A=pts[a],B=pts[a+1],len=Math.hypot(B[0]-A[0],B[1]-A[1]),N=Math.max(1,Math.ceil(len/.4));pid++;
+for(let j=0;j<N;j++){const t0=j/N,t1=(j+1)/N,za=cz+(m.z-cz)*(a+t0)/nt,zb=cz+(m.z-cz)*(a+t1)/nt,ua=A[0]+(B[0]-A[0])*t0,va=A[1]+(B[1]-A[1])*t0,ub=A[0]+(B[0]-A[0])*t1,vb=A[1]+(B[1]-A[1])*t1,rb=Math.hypot(ub,vb);
+let th=rb<1e-6?cN:Math.atan2(vb,ub)/D+pb;th=cN+((th-cN+180)%360+360)%360-180;const air=m.g===0||m.F>=600;if(Math.hypot(ua,va)<1e-6&&Math.abs(th-cN)>.01){segs.push({x0:0,z0:za,x1:0,z1:za,k:m.g===0?'r':'f',t:m.t,ln:m.ln,c:false,rt:false,sp:m.sp,c0:cN,c1:th,pk:1,pm:[0,0,0,0,pid],tl:Math.abs(th-cN)/90});cN=th}
+segs.push({x0:2*Math.hypot(ua,va),z0:za,x1:2*rb,z1:zb,k:m.g===0?'r':'f',t:m.t,ln:m.ln,c:false,rt:false,sp:m.sp,c0:cN,c1:th,pk:1,pm:[A[0]*cb-A[1]*sb,A[0]*sb+A[1]*cb,0,0,pid],tl:len<1e-6&&!air&&zb<za?Math.max(.45,(za-zb)/14):Math.hypot(len/N,zb-za)/(air?(len<1e-6?200:55):m.F>=300?28:17)});cN=th}}
+cz=m.z}
+pu=Q[n][0];pv=Q[n][1];cx=2*Math.hypot(pu,pv)}
+const add=(x0,z0,x1,z1,k,ln,c)=>{if(segs.length<80000&&(Math.abs(x1-x0)>1e-9||Math.abs(z1-z0)>1e-9))segs.push({x0,z0,x1,z1,k,t:tool,ln,c:!!c,rt:c===2,sp,c0:cP,c1:cN,pk:sp.live&&k==='f'?1:0,tl:sp.live&&k==='f'&&cN!==cP?Math.hypot((x1-x0)/2,z1-z0,(cN-cP)*Math.PI/180*x1/2)/30:0})};
 for(let i=0;i<L.length;i++){if(skip.has(i))continue;const b=L[i],w=b.w,has=n=>w.g.includes(n),ln=b.ln;
-if(w.Ts!==undefined){const d=w.Ts,tn=d.length>=3?parseInt(d.slice(0,d.length-2),10):parseInt(d,10);if(tn>0){tool=tn;evs.push({i:segs.length,t:tool,ln})}}
-{if(has(50)){if(w.S!==undefined)sp=Object.assign({},sp,{lim:w.S})}else{const n={};if(has(96))n.mode=96;if(has(97))n.mode=97;for(const m of w.m||[]){if(m===3)n.dir=1;else if(m===4)n.dir=-1;else if(m===5)n.dir=0}if(w.S!==undefined)n.s=w.S;if(Object.keys(n).length)sp=Object.assign({},sp,n)}}
+if(w.Ts!==undefined){const d=w.Ts,tn=d.length>=3?parseInt(d.slice(0,d.length-2),10):parseInt(d,10);if(tn>0){tool=tn;{const m=/(?:\bD|Ø)\s*(\d+(?:[.,]\d+)?)/i.exec(lines[ln-1]);pr=m?parseFloat(m[1].replace(',','.'))/2:4}evs.push({i:segs.length,t:tool,ln})}}
+{if(has(50)){if(w.S!==undefined)sp=Object.assign({},sp,{lim:w.S})}else{const n={};if(has(96))n.mode=96;if(has(97))n.mode=97;for(const m of w.m||[]){if(m===3||m===4){n.dir=m===3?1:-1;n.live=0;n.cax=false}else if(m===5)n.dir=0;else if(m===13||m===14){n.live=m===13?1:-1;n.cax=true}else if(m===15)n.live=0;else if(m===18)n.cax=true;else if(m===19)n.cax=false}if(w.S!==undefined)n.s=w.S;cP=cN;if(w.C!==undefined&&!pol&&(sp.cax||n.cax||(w.X===undefined&&w.Z===undefined))){cN=w.C;n.cax=true}if(Object.keys(n).length)sp=Object.assign({},sp,n)}}
 if(has(28)||has(53)||has(50)||has(92)||has(10))continue;
 for(const v of w.g)if(v>=0&&v<=3)g=v;
 if(cx===null){if(w.X!==undefined||w.Z!==undefined){cx=w.X!==undefined?w.X:250;cz=w.Z!==undefined?w.Z:250;if(w.Ts!==undefined&&parseInt(w.Ts,10)===0)tcs.push({x:cx,z:cz,ln})}continue}
+if(has(12.1)||has(112)){pol=true;pu=cx/2;pv=0;pb=cN;continue}
+if(has(13.1)||has(113)){pfim();pol=false;continue}
+if(pol){if(w.F!==undefined)pf=w.F;for(const v of w.g)if(v>=40&&v<=42)pc=v;if(w.X===undefined&&w.Z===undefined&&w.C===undefined)continue;
+const m=pb0.length?pb0[pb0.length-1]:{u:pu,v:pv,z:cz};pb0.push({u:w.X!==undefined?w.X/2:m.u,v:w.C!==undefined?w.C:m.v,z:w.Z!==undefined?w.Z:m.z,g,R:w.R,I:w.I,J:w.J,F:pf,ln,sp,t:tool,k:pc});continue}
 const hasXZ=w.X!==undefined||w.Z!==undefined;
 if(has(71)||has(72)){const k=has(71)?71:72;
 if(w.P===undefined||w.Q===undefined){par[k]={U:w.U,W:w.W,R:w.R};continue}
@@ -714,14 +1088,15 @@ if((has(81)||has(83))&&w.Z!==undefined){const rz=w.R!==undefined?w.R:cz;add(cx,c
 if(has(76)){if(!hasXZ)continue;const xe=w.X!==undefined?w.X:cx,ze=w.Z!==undefined?w.Z:cz,N=8;
 for(let k=0;k<N;k++){const x=cx-(cx-xe)*Math.sqrt((k+1)/N);add(cx+2,cz,x,cz,'r',ln,1);add(x,cz,x,ze,'f',ln,1);if(w.F>0)segs[segs.length-1].th=w.F;add(x,ze,cx+2,ze,'r',ln,1);add(cx+2,ze,cx+2,cz,'r',ln,1)}continue}
 if(has(80)||has(70)||has(71)||has(72))continue;
-if(w.X===undefined&&w.Z===undefined&&w.U===undefined&&w.W===undefined)continue;
+if(w.X===undefined&&w.Z===undefined&&w.U===undefined&&w.W===undefined){if(cN!==cP&&cx!==null)segs.push({x0:cx,z0:cz,x1:cx,z1:cz,k:g===1?'f':'r',t:tool,ln,c:false,rt:false,sp,c0:cP,c1:cN,pk:0});continue}
 let nx=cx,nz=cz;if(w.X!==undefined)nx=w.X;if(w.Z!==undefined)nz=w.Z;if(w.U!==undefined)nx=cx+w.U;if(w.W!==undefined)nz=cz+w.W;
 if(w.Ts!==undefined&&parseInt(w.Ts,10)===0)tcs.push({x:nx,z:nz,ln});
 if(g===0)add(cx,cz,nx,nz,'r',ln,0);else if(g===1)add(cx,cz,nx,nz,'f',ln,0);
 else{let a={x:cx,z:cz};for(const p of simArc(cx,cz,nx,nz,g===2,w.R,w.I,w.K)){add(a.x,a.z,p[0],p[1],'f',ln,0);a={x:p[0],z:p[1]}}}
 cx=nx;cz=nz}
+pfim();
 const VR=900,VF=70,cum=new Float64Array(segs.length);let T=0;
-segs.forEach((s,i)=>{T+=Math.max(1e-6,Math.hypot((s.x1-s.x0)/2,s.z1-s.z0)/(s.pk?(s.k==='r'?130:28):s.k==='r'?VR:VF));cum[i]=T});
+segs.forEach((s,i)=>{T+=s.tl?s.tl:Math.abs((s.c1||0)-(s.c0||0))/150+Math.max(1e-6,Math.hypot((s.x1-s.x0)/2,s.z1-s.z0)/(s.pk?(s.k==='r'?130:28):s.k==='r'?VR:VF));cum[i]=T});
 let zmin=1e9,zmax=-1e9,rmax=0,mf=0,zf=-1e9,zfmin=1e9;
 for(const s of segs){zmin=Math.min(zmin,s.z0,s.z1);zmax=Math.max(zmax,s.z0,s.z1);rmax=Math.max(rmax,s.x0/2,s.x1/2);if(s.k==='f'&&!s.rt){mf=Math.max(mf,s.x0,s.x1);zf=Math.max(zf,s.z0,s.z1);zfmin=Math.min(zfmin,s.z0,s.z1)}}
 for(const t of tcs){zmin=Math.min(zmin,t.z);zmax=Math.max(zmax,t.z);rmax=Math.max(rmax,t.x/2)}
@@ -788,7 +1163,7 @@ $('#cwt').textContent=($('#simSrc').value==='orig'?'Original':'Convertido')+' ·
 if(cur)bd.scrollTop=Math.max(0,cur.offsetTop-bd.clientHeight/2+10)}
 function simSeekLine(n){const D=SIM.data;const i=D.segs.findIndex(s=>s.ln>=n);if(i<0)return;SIM.play=false;$('#simPlay').textContent='▶ Reproduzir';SIM.t=i?(D.cum[i-1]+1e-6)/D.total:0;simDraw()}
 function simDraw(){if(!SIM.data||$('#simbox').hidden)return;if(SIM.v3&&S3.ok)s3Update();else sim2d();simInfo();try{simCode()}catch(e){}$('#simT').value=Math.round(SIM.t*1000)}
-function simLoop(ts){if(!SIM.play)return;const dt=Math.min(.1,(ts-SIM.last)/1000);SIM.last=ts;SIM.t+=dt*(+$('#simSp').value)/30;if(SIM.t>=1){SIM.t=1;SIM.play=false;$('#simPlay').textContent='▶ Reproduzir'}simDraw();if(SIM.play)requestAnimationFrame(simLoop)}
+function simLoop(ts){if(!SIM.play){if(EMB&&SIM.v3)s3Kick();return}const dt=Math.min(.1,(ts-SIM.last)/1000);SIM.last=ts;SIM.t+=dt*(+$('#simSp').value)/Math.max(30,Math.min(110,SIM.data.total*1.5));if(SIM.t>=1){SIM.t=1;SIM.play=false;$('#simPlay').textContent='▶ Reproduzir'}simDraw();if(SIM.play)requestAnimationFrame(simLoop)}
 function simRebuild(keep){const t0=SIM.t,ui={sd:+$('#simSd').value||0,sz:$('#simSz').value===''?null:+$('#simSz').value,len:+$('#simSl').value||0,grip:+$('#simGr').value||0,cd:+$('#simCd').value||0,rt:+$('#simRt').value||120,tl:+$('#simTl').value||40,ns:Math.min(24,Math.max(4,Math.round(+$('#simNs').value||12)))};
 if($('#simSrc').value==='orig'){const r=simBuild(SIM.progs.conv,ui);if(!(ui.sd>0))ui.sd=r.stock.R*2;if(ui.sz===null)ui.sz=r.stock.zt;ui.prof=r.prof}
 SIM.data=simBuild(SIM.progs[$('#simSrc').value],ui);SIM.v2=null;if(typeof s3LibUI==='function')s3LibUI();SIM.t=keep===0?0:t0;SIM.play=false;$('#simPlay').textContent='▶ Reproduzir';
@@ -854,6 +1229,9 @@ const TOOLCAT=[
  I:'Broca de centro 60° · metal duro',K:'Broca de centro 60° · metal duro',dado:'Vc 40–80 m/min · f 0,03–0,08 mm/rot'},
 {id:'tap',g:'Rosqueamento',nome:'Macho de máquina',model:'tap',mode:'thread',rad:0,tipR:108,dia:1,dd:10,ins:'#d9b04a',
  I:'Macho de máquina (rosca métrica)',K:'Macho de máquina (rosca métrica)',dado:'Vc 10–25 m/min · avanço = passo da rosca'}];
+TOOLCAT.push({id:'mill_rad',g:'Ferramenta acionada',nome:'Fresa de topo acionada',model:'mill',mode:'mill',dd:8,par:{lab:'Ø fresa',min:.2,max:25,step:.1},rad:1,cx:14,tz:0,ins:'#8b8f96',
+ I:'Fresa de topo · metal duro · 4 cortes',K:'Fresa de topo · metal duro · 4 cortes',dado:'Vc 60–120 m/min · avanço 0,02–0,05 mm por dente'},{id:'mill_ax',g:'Ferramenta acionada',nome:'Fresa de topo acionada frontal',model:'mill',mode:'millf',dd:8,par:{lab:'Ø fresa',min:.2,max:25,step:.1},rad:0,tipR:108,ins:'#8b8f96',
+ I:'Fresa de topo · metal duro · 4 cortes',K:'Fresa de topo · metal duro · 4 cortes',dado:'Vc 60–120 m/min · avanço 0,02–0,05 mm por dente'});
 const TCAT=Object.fromEntries(TOOLCAT.map(e=>[e.id,e]));
 for(const e of TOOLCAT){const m=(e.dado||'').match(/Vc\s*(\d+)\s*[–-]\s*(\d+)/);e.vc=m?[+m[1],+m[2]]:[100,150]}
 const TBASE=TOOLCAT.slice();
@@ -884,7 +1262,7 @@ const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(es,0.03).textur
 sc.add(new THREE.HemisphereLight(0xdbe8ff,0x2a313b,.35));
 const key=S3.key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(-300,900,700);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.normalBias=1.2;const sh=key.shadow.camera;sh.left=-700;sh.right=700;sh.top=700;sh.bottom=-700;sh.near=100;sh.far=2600;sc.add(key);sc.add(key.target);
 const rim=new THREE.DirectionalLight(0x8fb4ff,.9);rim.position.set(500,300,-700);sc.add(rim);
-S3.mach=new THREE.Group();sc.add(S3.mach);S3.wp=new THREE.Group();sc.add(S3.wp);S3.pth=new THREE.Group();sc.add(S3.pth);S3.org=new THREE.Group();sc.add(S3.org);S3.tm=new THREE.Group();sc.add(S3.tm);
+S3.mach=new THREE.Group();sc.add(S3.mach);S3.wp=new THREE.Group();sc.add(S3.wp);S3.mg=new THREE.Group();sc.add(S3.mg);S3.pth=new THREE.Group();sc.add(S3.pth);S3.org=new THREE.Group();sc.add(S3.org);S3.tm=new THREE.Group();sc.add(S3.tm);
 S3.stockMat=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.9,roughness:.3,side:THREE.DoubleSide,envMapIntensity:1.1});
 S3.floor=new THREE.Mesh(new THREE.PlaneGeometry(6000,6000),new THREE.ShadowMaterial({opacity:.28}));S3.floor.rotation.x=-Math.PI/2;S3.floor.receiveShadow=true;sc.add(S3.floor);
 // mini-triedro de eixos (canto da vista, acompanha a câmera)
@@ -902,7 +1280,7 @@ function s3Clear(g){while(g.children.length){const o=g.children.pop();o.traverse
 // ---------- biblioteca: só as ferramentas (T) que o programa usa ----------
 function s3Text(D,t){const e=D.evs.find(v=>v.t===t);if(!e)return'';const L=D.lines,a=Math.max(0,e.ln-10);let s=L.slice(a,e.ln).join(' ');
 const nx=D.evs.find(v=>v.i>e.i&&v.t!==t),end=nx?nx.ln:L.length;s+=' '+L.slice(e.ln,Math.min(end,e.ln+400)).filter(l=>/G76|G0?[24]\b/.test(l)).join(' ');return s.toUpperCase()}
-function s3Guess(D,t){const tx=s3Text(D,t),sg=D.segs.filter(q=>q.t===t&&q.k==='f'&&!q.rt);
+function s3Guess(D,t){{const e=D.evs.find(v=>v.t===t),l=((e&&D.lines[e.ln-1])||'').toUpperCase();if(D.segs.some(q=>q.t===t&&q.sp.live)||/FRESA|ACION/.test(l))return{id:/FRONTAL|AXIAL/.test(l)||D.segs.some(q=>q.t===t&&q.pm)?'mill_ax':'mill_rad',d:+((l.match(/(?:\bD|Ø)\s*(\d+(?:[.,]\d+)?)/)||[])[1]||'8').replace(',','.')}}const tx=s3Text(D,t),sg=D.segs.filter(q=>q.t===t&&q.k==='f'&&!q.rt);
 const drl=sg.some(q=>Math.abs(q.x0)<1e-6&&Math.abs(q.x1)<1e-6&&Math.abs(q.z1-q.z0)>1e-6);
 if(/CENTRO|CENTER|CENTRAR/.test(tx)&&(drl||!sg.length))return{id:'center',d:3.15};
 if(/ROSCA|THREAD|G76/.test(tx))return{id:/INTERN|INTERNAL|\bID\b\s*THREAD/.test(tx)?'thr_int':'thr_ext'};
@@ -993,7 +1371,7 @@ function s3Nozzle(){const g=new THREE.Group(),m=s3Mat(0x9aa7b6,.9,.3),b=s3Mat(0x
 const seg=(a,c,r,mat)=>{const d=c.clone().sub(a),L=d.length(),k=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,12),mat);k.position.copy(a).addScaledVector(d,.5);k.quaternion.setFromUnitVectors(new V(0,1,0),d.normalize());g.add(k)};
 const m1=NZ.clone().add(new V(5,12,2));seg(new V(44,76,14),new V(40,50,10.5),2.2,m);seg(new V(40,50,10.5),m1,2.2,m);seg(m1,NZ,1.5,b);return g}
 function s3Tool(t,entry,d){ // devolve grupo com a ponta (ponto programado) na origem
-const src=S3.mod.tools;if(!src)return null;const g=new THREE.Group();const val=d||entry.dd||0;const sc=entry.dia?Math.min(2.6,Math.max(.4,val/10)):1;
+if(entry.model==='mill')return emMillTool(d||entry.dd,!entry.rad);const src=S3.mod.tools;if(!src)return null;const g=new THREE.Group();const val=d||entry.dd||0;const sc=entry.dia?Math.min(2.6,Math.max(.4,val/10)):1;
 const isBar=entry.model==='bore'||entry.model==='thr_int',isGr=entry.model==='groove';
 const rb=Math.min(16,Math.max(6,val/2)),kb=rb/10,top=-(entry.model==='bore'?3.97:3.0)/2-.3,ka=Math.max(1,(2*rb+1)/26);
 src.traverse(o=>{if(!o.isMesh||o.name.indexOf(entry.model+'__')!==0)return;const part=o.name.split('__')[1],c=o.clone();c.material=o.material.clone();
@@ -1009,7 +1387,7 @@ const D=SIM.data,st=D.stock;S3.data=D;S3.dirty=true;
 for(const g of[S3.mach,S3.wp,S3.pth,S3.org,S3.tm])s3Clear(g);
 const cdU=+$('#simCd').value||0,s=cdU>0?cdU/2/105:Math.max(1,st.Rc/105),zc=st.zc,zt=st.zt,R=st.R,zmaxB=Math.max(D.b.zmax,zt)+40;
 S3.s=s;S3.zc=zc;
-S3.floorY=-(105*s+55)+6;const RcS=105*s,ybed=-(RcS+55),hs=Math.max(RcS*1.45,170);
+S3.floorY=-(105*s+55)+6;if(EMB){S3.floor.position.y=S3.floorY;S3.floor.material.depthWrite=false}const RcS=105*s,ybed=-(RcS+55),hs=Math.max(RcS*1.45,170);
 const paint=s3Mat(0x4a5a72,.3,.5,{envMapIntensity:.35}),paintD=s3Mat(0x151c26,.5,.5,{envMapIntensity:.4}),rail=s3Mat(0xc3ccd6,1,.25),acc=s3Mat(0x2a6ff0,.4,.35,{envMapIntensity:.5});
 const bx=(g,mat,w,h,d,x,y,z,cast)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=cast!==false;m.receiveShadow=true;g.add(m);return m};
 const M=S3.mach,xl=zc-96*s-420,xr=zmaxB+560;
@@ -1053,10 +1431,10 @@ if(S3.mod.turret&&S3.mod.tools){
   S3.st[t]={sgp,tool,tag,k,e}}}
 S3.cutInit();s3Fit(true)}
 S3.cutInit=function(){const D=SIM.data,st=D.stock;let dz=D.segs.some(q=>q.th)?.125:S3C.dz;const L=st.zt-st.zr;if(L/dz>5000)dz=L/5000;const n=Math.max(2,Math.ceil(L/dz)+1);
-S3.cut={dz,n,z0:st.zr,rt:new Float32Array(n).fill(st.R),rb:new Float32Array(n),to:new Uint8Array(n),i:0,f:0}};
+S3.cut={dz,n,z0:st.zr,rt:new Float32Array(n).fill(st.R),rb:new Float32Array(n),to:new Uint8Array(n),i:0,f:0};S3.mi=[];D.segs.forEach((q,i)=>{if(q.k==='f'&&!q.rt&&/^mill/.test((S3.cfg[q.t]||{}).mode))S3.mi.push(i)});S3.ms=null;emUni()};
 // ---------- bruto: remoção de material conforme o tipo da ferramenta ----------
 function s3CutSeg(i,f0,f1){const c=S3.cut,q=SIM.data.segs[i];if(q.k==='r'||q.rt||f1<=f0)return;
-const cf=S3.cfg[q.t]||{mode:'od',d:0};if(cf.mode==='thread'){if(q.th&&q.x0>0){const p=q.th,zs=q.z0+(q.z1-q.z0)*f0,ze=q.z0+(q.z1-q.z0)*f1,a=Math.max(0,Math.ceil((Math.min(zs,ze)-c.z0)/c.dz)),b=Math.min(c.n-1,Math.floor((Math.max(zs,ze)-c.z0)/c.dz));for(let k=a;k<=b;k++){const u=(((c.z0+k*c.dz-q.z1)/p)%1+1)%1,r=q.x0/2+Math.max(0,Math.abs(u-.5)*p-p/16)*1.732;if(c.rt[k]>r){c.rt[k]=r;c.to[k]=1;S3.dirty=S3.hit=true}}}return}
+const cf=S3.cfg[q.t]||{mode:'od',d:0};if(/^mill/.test(cf.mode))return;if(cf.mode==='thread'){if(q.th&&q.x0>0){const p=q.th,zs=q.z0+(q.z1-q.z0)*f0,ze=q.z0+(q.z1-q.z0)*f1,a=Math.max(0,Math.ceil((Math.min(zs,ze)-c.z0)/c.dz)),b=Math.min(c.n-1,Math.floor((Math.max(zs,ze)-c.z0)/c.dz));for(let k=a;k<=b;k++){const u=(((c.z0+k*c.dz-q.z1)/p)%1+1)%1,r=q.x0/2+Math.max(0,Math.abs(u-.5)*p-p/16)*1.732;if(c.rt[k]>r){c.rt[k]=r;c.to[k]=1;S3.dirty=S3.hit=true}}}return}
 const xa=q.x0+(q.x1-q.x0)*f0,za=q.z0+(q.z1-q.z0)*f0,xb=q.x0+(q.x1-q.x0)*f1,zb=q.z0+(q.z1-q.z0)*f1,ra=xa/2,rb=xb/2;
 const col=z=>Math.round((z-c.z0)/c.dz);
 if(cf.mode==='drill'){if(Math.abs(xa)<1e-6&&Math.abs(xb)<1e-6){const rd=Math.max(.8,(cf.d||6)/2),i0=Math.max(0,col(Math.min(za,zb)));for(let k=i0;k<c.n;k++){if(c.rb[k]<rd){c.rb[k]=rd;c.to[k]=1;S3.dirty=S3.hit=true}}}return}
@@ -1069,8 +1447,8 @@ const m=Math.max(2,Math.ceil(Math.max(dzz,drr)/(c.dz*.8)));if(dzz>1e-9){const zl
 function s3CutTo(p){const c=S3.cut,D=SIM.data;let ti=p.i,tf=p.f;
 if(ti<c.i||(ti===c.i&&tf<c.f)){c.rt.fill(D.stock.R);c.rb.fill(0);c.to.fill(0);c.i=0;c.f=0;S3.dirty=true}
 while(c.i<ti){s3CutSeg(c.i,c.f,1);c.i++;c.f=0}
-s3CutSeg(ti,c.f,tf);c.f=tf}
-function s3Stock(){const c=S3.cut,D=SIM.data;s3Clear(S3.wp);
+s3CutSeg(ti,c.f,tf);c.f=tf;emMillTo(p)}
+function s3Stock(){const c=S3.cut,D=SIM.data;s3Clear(S3.wp);emSurf();
 let a=-1,b=-1;for(let k=0;k<c.n;k++){if(c.rt[k]>c.rb[k]+1e-4){if(a<0)a=k;b=k}else if(a>=0)break}
 if(a<0)return;const kp=new Uint8Array(c.n),mk=k=>{for(let j=Math.max(a,k-2);j<=Math.min(b,k+2);j++)kp[j]=1};mk(a);mk(b);for(let k=a+1;k<=b;k++)if(Math.abs(c.rt[k]-c.rt[k-1])>1e-5||Math.abs(c.rb[k]-c.rb[k-1])>1e-5||c.to[k]!==c.to[k-1])mk(k);const idx=[];for(let k=a;k<=b;k++)if(kp[k])idx.push(k);
 const Z=k=>c.z0+k*c.dz,V=(r,z)=>new THREE.Vector2(r,z);
@@ -1087,7 +1465,8 @@ const x0=pt?st.zc-110*S3.s:Math.min(D.b.zmin,st.zc-110*S3.s),x1=pt?st.zt+300:D.b
 const dist=(span/2/Math.tan(cam.fov*Math.PI/360)+160)*1.18;S3.dist=dist;S3.tgt=new THREE.Vector3(cx,cy,0);
 const v=S3.view;let d;if(v==='front')d=[0,0,1];else if(v==='top')d=[0,1,.0001];else d=[.55,.55,.9];const L=Math.hypot(...d);
 cam.position.set(cx+d[0]/L*dist,cy+d[1]/L*dist,d[2]/L*dist);ct.target.copy(S3.tgt);cam.up.set(0,v==='top'?0:1,v==='top'?-1:0);cam.lookAt(S3.tgt);ct.update();if(EMB&&init){emCam();if(S3.col)S3.col.visible=false;if(S3.cap)S3.cap.visible=false}S3.fitDone=true}
-function emCam(){const st=SIM.data.stock,L=st.zt-st.zc,c=$('#sim3'),k=Math.max(.5,L/120,st.R/38)*Math.max(1,1.45/((c.clientWidth||1)/(c.clientHeight||1)));S3.ct.target.set(st.zt-L*.3,2,0);S3.cam.position.set(st.zt-L*.3+150*k,2+130*k,330*k);S3.cam.lookAt(S3.ct.target);S3.ct.update()}
+function emCam(){const st=SIM.data.stock,L=st.zt-st.zc,c=$('#sim3'),k=Math.max(.5,L/120,st.R/38)*Math.max(1,1.45/((c.clientWidth||1)/(c.clientHeight||1)));S3.ct.target.set(st.zt-L*.3,2,0);S3.cam.position.set(st.zt-L*.3+150*k,2+130*k,330*k);S3.cam.lookAt(S3.ct.target);S3.ct.update();S3.vA={p:S3.cam.position.clone(),t:S3.ct.target.clone()};S3.uc=false;if(!S3.uw){S3.uw=1;S3.ct.addEventListener('start',()=>{S3.uc=true})}}
+function emView(p,dt){if(!S3.vA||S3.uc||S3.view!=='iso')return;const mill=p&&/^mill/.test((S3.cfg[p.t]||{}).mode);let P=S3.vA.p,T=S3.vA.t;if(mill){const k=Math.max(1,S3.vA.p.distanceTo(S3.vA.t)/445),mt=S3.mi.filter(i=>SIM.data.segs[i].t===p.t),z=mt.length?mt.reduce((a,i)=>a+SIM.data.segs[i].z1,0)/mt.length:T.x,ax=(S3.cfg[p.t]||{}).mode==='millf',zt=SIM.data.stock.zt;const fim=p.i>mt[mt.length-1];if(ax){T=new THREE.Vector3(zt-(fim?22:4),fim?2:3,0);P=fim?new THREE.Vector3(zt+80*k,125*k,85*k):new THREE.Vector3(zt+42*k,80*k,120*k)}else if(((S3.cfg[p.t]||{}).d||8)<3.6){T=new THREE.Vector3(z,fim?6:15,0);P=fim?new THREE.Vector3(z+30*k,95*k,95*k):new THREE.Vector3(z+26*k,72*k,78*k)}else{T=new THREE.Vector3(z-6,fim?4:16,0);P=fim?new THREE.Vector3(z+70*k,190*k,150*k):new THREE.Vector3(z+95*k,92*k,215*k)}}const f=SIM.play?Math.min(1,dt*2.2):1;if(S3.cam.position.distanceTo(P)>.3){S3.cam.position.lerp(P,f);S3.ct.target.lerp(T,f);S3.cam.lookAt(S3.ct.target);S3.ct.update()}}
 const S3V=new THREE.Vector3();
 function s3Turret(p,dt){const D=SIM.data,tn=Math.max(1,(p&&p.t)||D.tools[0]||1),zp=p?p.z:D.stock.zt+5,rp=p?p.x/2:D.stock.R+40,t=S3.tur,ac=S3.st[tn];
 if(!t)return;const k=ac?ac.k:((tn-1)%12),tgt=-k*Math.PI/6;
@@ -1145,6 +1524,7 @@ FXD.position.set(f.cp[a],f.cp[a+1],f.cp[a+2]);FXD.rotation.set(f.cr[a],f.cr[a+1]
 FXD.updateMatrix();f.im.setMatrixAt(i,FXD.matrix)}
 f.im.instanceMatrix.needsUpdate=true}
 function s3Rpm(p){const q=p.s,sp=q&&q.sp;
+if(sp&&sp.live)return{rpm:sp.live*sp.s,src:'prog',live:1};if(sp&&sp.cax)return{rpm:0,src:'prog',stop:1,cax:1};
 if(sp&&sp.dir===0)return{rpm:0,src:'prog',stop:1};
 if(sp&&sp.s>0){let r=sp.s,cap=false;if(sp.mode===96){const lim=sp.lim>0?sp.lim:4000;r=1000*sp.s/(Math.PI*Math.max(p.x,2));if(r>lim){r=lim;cap=true}}return{rpm:(sp.dir===-1?-1:1)*r,src:'prog',mode:sp.mode,vc:sp.mode===96?sp.s:null,cap}}
 const cu=p.t&&SIM.lib&&SIM.lib[p.t],e=cu&&TCAT[cu.id];if(!e)return null;
@@ -1152,7 +1532,7 @@ const vc=(e.vc[0]+e.vc[1])/2,dia=e.dia?(cu.d||e.dd):Math.max(p.x,10);return{rpm:
 function s3Hud(p){const e=$('#s3hud');if(!e)return;if(!p){e.textContent='';return}const f=n=>n.toFixed(3).padStart(9),cu=p.t&&S3.cfg[p.t]?SIM.lib[p.t]:null,en=cu?TCAT[cu.id]:null,pr=en?s3Par(en):null;
 e.innerHTML='<b>'+(p.t?'T'+String(p.t).padStart(2,'0'):'sem T')+'</b>&nbsp; X'+f(p.x)+' Ø &nbsp;Z'+f(p.z)+' &nbsp;<span class="'+(p.s.k==='r'?'rp':'fd')+'">'+(p.s.k==='r'?'RÁPIDO':'AVANÇO')+'</span>\n<small></small>';
 const R=s3Rpm(p);let rs='';
-if(R){if(R.stop)rs='fuso parado (M05)';else rs='S '+Math.round(Math.abs(R.rpm))+' rpm · '+(R.rpm<0?'M04':'M03')+(R.mode===96?' · G96 Vc '+R.vc+(R.cap?' (limite G50)':''):'')+(R.src==='cat'?' · sem S no programa: Vc do catálogo':'')}
+if(p.s.sp&&p.s.sp.cax){const f=p.s,c=f.c0+(f.c1-f.c0)*p.f;rs=(R&&R.live?'Acionada S '+Math.round(Math.abs(R.rpm))+' rpm · '+(R.rpm<0?'M14':'M13'):'Acionada parada')+' · placa em C '+(((c%360)+360)%360).toFixed(3)}else if(R){if(R.stop)rs='fuso parado (M05)';else rs='S '+Math.round(Math.abs(R.rpm))+' rpm · '+(R.rpm<0?'M04':'M03')+(R.mode===96?' · G96 Vc '+R.vc+(R.cap?' (limite G50)':''):'')+(R.src==='cat'?' · sem S no programa: Vc do catálogo':'')}
 const sm=e.querySelector('small');sm.textContent=[en?en.nome+(pr?' · '+pr.lab+' '+(cu.d||en.dd)+' mm':''):'',rs,S3.fxTxt?'Refrigeração '+S3.fxTxt:''].filter(Boolean).join('\n');
 if(en&&(en.model==='bore'||en.model==='thr_int')&&p.s.k==='f'&&p.x>0&&p.x<(cu.d||en.dd)+1){const w=document.createElement('span');w.className='wn';w.textContent='\n⚠ haste Ø'+(cu.d||en.dd)+' não passa no furo Ø'+p.x.toFixed(1);sm.append(w)}}
 function s3Update(){
@@ -1161,18 +1541,74 @@ s3Size();if(S3.data!==SIM.data){try{s3LibUI()}catch(e){S3.err=e}s3Build()}else i
 const p=simPos(),now=performance.now(),dt=Math.min(.1,(now-S3.lastT)/1000||0);S3.lastT=now;
 if(p)s3CutTo(p);
 S3.mach.visible=$('#s3Mach').checked;S3.pth.visible=$('#s3Path').checked;S3.org.visible=$('#s3Axes').checked;
-if(p){S3.lf.geometry.setDrawRange(0,2*S3.cf[p.i+1]);S3.lr.geometry.setDrawRange(0,2*S3.cr[p.i+1])}else{S3.lf.geometry.setDrawRange(0,0);S3.lr.geometry.setDrawRange(0,0)}
+if(p){let a=0;if(/^mill/.test((S3.cfg[p.t]||{}).mode))a=Math.max(0,SIM.data.segs.findIndex(q=>q.t===p.t));S3.lf.geometry.setDrawRange(2*S3.cf[a],2*(S3.cf[p.i+1]-S3.cf[a]));S3.lr.geometry.setDrawRange(2*S3.cr[a],2*(S3.cr[p.i+1]-S3.cr[a]))}else{S3.lf.geometry.setDrawRange(0,0);S3.lr.geometry.setDrawRange(0,0)}
 if(S3.dirty){s3Stock();S3.dirty=false}
 S3.moving=false;try{s3Turret(p,dt)}catch(e){S3.err=e}try{s3Hud(p)}catch(e){S3.err=e}
 if(S3.err){const h=$('#s3hud');if(h){const w=document.createElement('div');w.className='wn';w.textContent='Erro 3D: '+(S3.err.message||S3.err);h.append(w)}}
 {const k=Math.max(.6,Math.min(2.4,S3.cam.position.distanceTo(S3.ct.target)/650));S3.org.traverse(o=>{if(o.userData.b)o.scale.set(o.userData.b[0]*k,o.userData.b[1]*k,1)})}
-try{const R=p?s3Rpm(p):null,tw=SIM.play&&R?Math.max(-1.4,Math.min(1.4,R.rpm/3000))*14:0;S3.om=(S3.om||0)+(tw-(S3.om||0))*Math.min(1,dt*5);if(Math.abs(S3.om)>.02){S3.spin+=S3.om*dt;if(S3.chuck)S3.chuck.spin.rotation.z=S3.spin;if(!SIM.play)S3.moving=true}}catch(e){S3.err=e}
+try{const R=p?s3Rpm(p):null,cq=p&&p.s.sp&&(p.s.sp.cax||(p.s.sp.dir===0&&S3.mi.length&&p.i>S3.mi[0]))?p.s:null,tw=SIM.play&&R&&!cq?(EMB?R.rpm*Math.PI/30:Math.max(-1.4,Math.min(1.4,R.rpm/3000))*14):0;S3.om=(S3.om||0)+(tw-(S3.om||0))*Math.min(1,dt*5);if(Math.abs(S3.om)>.02){S3.spin+=S3.om*dt;if(S3.chuck)S3.chuck.spin.rotation.z=S3.spin;if(!SIM.play)S3.moving=true}if(cq){const T=(cq.c0+(cq.c1-cq.c0)*p.f)*Math.PI/180,cut=cq.k==='f';if(cut||!SIM.play)S3.om=0;if(Math.abs(S3.om)<9){S3.om=0;let e=T-S3.spin;e=Math.atan2(Math.sin(e),Math.cos(e));S3.spin+=e*(cut||!SIM.play?1:Math.min(1,dt*9))}if(S3.chuck)S3.chuck.spin.rotation.z=S3.spin}S3.wp.rotation.x=S3.mg.rotation.x=S3.spin;emSpinTool(p,R,dt);emView(p,dt);if(EMB&&S3.chuck)emBlur(dt)}catch(e){S3.err=e}
 try{s3Fx(p,dt)}catch(e){S3.err=e}
 const r=S3.r;r.setScissorTest(false);r.setViewport(0,0,S3.w,S3.h);r.render(S3.sc,S3.cam);
 // triedro dos eixos da máquina no canto
 {const g=Math.round(Math.min(130,S3.h*.28));S3.gc.position.copy(S3.cam.position).sub(S3.ct.target).normalize().multiplyScalar(5.2);S3.gc.up.copy(S3.cam.up);S3.gc.lookAt(0,0,0);
 r.clearDepth();r.setScissorTest(true);r.setViewport(S3.w-g-10,10,g,g);r.setScissor(S3.w-g-10,10,g,g);r.render(S3.gs,S3.gc);r.setScissorTest(false);r.setViewport(0,0,S3.w,S3.h)}
 if(S3.moving&&!SIM.play)s3Kick()}
+function emBlur(dt){const K=12,ch=S3.chuck,D=Math.PI/180;S3.th=(S3.th||0)+(Math.abs(S3.om)*dt-(S3.th||0))*.35;const th=Math.min(120*D,S3.th),on=th>10*D&&Math.abs(S3.om)>5;
+if(!ch.gh){if(!on)return;ch.gh=[];ch.mnt.updateMatrixWorld(true);const inv=ch.spin.matrixWorld.clone().invert();ch.c.traverse(o=>{if(!o.isMesh||/^(corpo|anel|furo)/.test(o.name))return;const m=o.material.clone();m.transparent=true;m.depthWrite=false;const q=new THREE.InstancedMesh(o.geometry,m,K);q.frustumCulled=false;q.renderOrder=2;ch.mnt.add(q);ch.gh.push({o,q,rel:inv.clone().multiply(o.matrixWorld)})})}
+S3.vis=((S3.vis||0)+S3.om*.05*dt)%(2*Math.PI);const cov=Math.min(.97,45*D/th),n=Math.max(1,30*D/(th/K)),al=1-Math.pow(1-cov,1/n),sg=S3.om<0?1:-1,M=new THREE.Matrix4();
+for(const g of ch.gh){g.o.visible=!on;g.q.visible=on;if(!on)continue;g.q.material.opacity=al;for(let i=0;i<K;i++){const u=i/K,a=(th<55*D?S3.spin:S3.vis)+sg*th*(u+.11*Math.sin(2*Math.PI*u));g.q.setMatrixAt(i,M.makeRotationZ(a).multiply(g.rel))}g.q.instanceMatrix.needsUpdate=true}}
+/* ---- fresamento radial com eixo C ---- */
+const EMN=32,EMU={mA:{value:Array.from({length:EMN},()=>new THREE.Vector4())},mR:{value:new Array(EMN).fill(0)},mN:{value:0},fA:{value:Array.from({length:EMN},()=>new THREE.Vector4())},fB:{value:Array.from({length:EMN},()=>new THREE.Vector2())},fN:{value:0},hA:{value:Array.from({length:12},()=>new THREE.Vector4())},hB:{value:Array.from({length:12},()=>new THREE.Vector3())},hN:{value:0},sT:{value:null},sZ:{value:new THREE.Vector3(0,1,1)}};
+function emShade(m,cav){m.onBeforeCompile=s=>{Object.assign(s.uniforms,EMU);s.vertexShader='varying vec3 vPp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPp=position;');
+s.fragmentShader='varying vec3 vPp;uniform vec4 mA['+EMN+'];uniform float mR['+EMN+'];uniform int mN;uniform vec4 fA['+EMN+'];uniform vec2 fB['+EMN+'];uniform int fN;uniform vec4 hA[12];uniform vec3 hB[12];uniform int hN;uniform sampler2D sT;uniform vec3 sZ;\n'+s.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>
+for(int i=0;i<${EMN};i++){if(i>=mN)break;vec4 a=mA[i];float cs=cos(a.w),sn=sin(a.w),u=vPp.y*cs-vPp.z*sn,v=vPp.y*sn+vPp.z*cs,dz=vPp.x-clamp(vPp.x,a.x,a.y),e=${cav?'.015':'0.'},rr=mR[i]-e;if(u>a.z+e&&dz*dz+v*v<rr*rr)discard;}
+for(int i=0;i<${EMN};i++){if(i>=fN)break;vec4 a=fA[i];vec2 b=a.zw-a.xy,q=vPp.yz-a.xy;float L=dot(b,b),h=L>1e-9?clamp(dot(q,b)/L,0.,1.):0.,e=${cav?'.015':'0.'};vec2 w=q-b*h;if(vPp.x>fB[i].x+e&&dot(w,w)<(fB[i].y-e)*(fB[i].y-e))discard;}
+if(hN>0){float ro=length(vPp.yz),ph=atan(-vPp.z,vPp.y);for(int i=0;i<12;i++){if(i>=hN)break;vec4 a=hA[i];vec3 g=hB[i];float md=(a.y+a.w)*.5,f=md+mod(ph-md+3.14159265,6.2831853)-3.14159265,e=${cav?'.015':'0.'};vec2 b=vec2(a.z-a.x,(a.w-a.y)*g.z),q=vec2(vPp.x-a.x,(f-a.y)*g.z);float L=dot(b,b),h=L>1e-9?clamp(dot(q,b)/L,0.,1.):0.;vec2 w=q-b*h;if(ro>g.x+e&&dot(w,w)<(g.y-e)*(g.y-e))discard;}}
+${cav?'{float k=(vPp.x-sZ.x)/sZ.y;if(k<0.||k>sZ.z-1.)discard;vec2 q=texture2D(sT,vec2((k+.5)/sZ.z,.5)).rg;float rq=length(vPp.yz);if(rq>q.r||rq<q.g)discard;}':''}`)};m.customProgramCacheKey=()=>cav?'emc':'ems';return m}
+function emUni(){if(!S3.emOk){S3.emOk=1;emShade(S3.stockMat,false);S3.stockMat.needsUpdate=true;S3.cavMat=emShade(new THREE.MeshStandardMaterial({color:0xaab2bd,metalness:.75,roughness:.42,side:THREE.DoubleSide,envMapIntensity:.9}),true)}EMU.mN.value=EMU.fN.value=EMU.hN.value=0;S3.hel={};for(const i of S3.mi){const q=SIM.data.segs[i];if((S3.cfg[q.t]||{}).mode==='mill'&&Math.abs(q.c1-q.c0)>1e-6)S3.hel[q.t]=1}}
+function emSurf(){const c=S3.cut;if(!S3.mi.length)return;if(!S3.sd||S3.sd.length!==c.n*4){S3.sd=new Float32Array(c.n*4);if(EMU.sT.value)EMU.sT.value.dispose();const x=new THREE.DataTexture(S3.sd,c.n,1,THREE.RGBAFormat,THREE.FloatType);x.minFilter=x.magFilter=THREE.NearestFilter;EMU.sT.value=x}
+for(let k=0;k<c.n;k++){S3.sd[k*4]=c.rt[k];S3.sd[k*4+1]=c.rb[k]}EMU.sT.value.needsUpdate=true;EMU.sZ.value.set(c.z0,c.dz,c.n)}
+function emMillTo(p){const S=SIM.data.segs,A=[],R=SIM.data.stock.R,zt=SIM.data.stock.zt,F=new Map(),G=[],W=[];
+for(const i of S3.mi){if(i>p.i)break;const q=S[i],f=i<p.i?1:p.f;if(f<=0)continue;const rd=((S3.cfg[q.t]||{}).d||8)/2;if((S3.cfg[q.t]||{}).mode==='millf'){const h=Math.min(q.z0,q.z0+(q.z1-q.z0)*f);if(h>=zt)continue;const pp=(r,c)=>[r*Math.cos(c),-r*Math.sin(c)],C=(q.c0+(q.c1-q.c0)*f)*Math.PI/180,E=pp((q.x0+(q.x1-q.x0)*f)/2,C);let B=pp(q.x0/2,q.c0*Math.PI/180);if(q.pm)B=[q.pm[0],-q.pm[1]];{const x=E[0]-B[0],y=E[1]-B[1],l=x*x+y*y,t=l>1e-9?Math.max(0,Math.min(1,-(B[0]*x+B[1]*y)/l)):0;if(Math.hypot(B[0]+x*t,B[1]+y*t)-rd>=emRm(h)-.01)continue}F.set(q.pm?'p'+q.pm[4]:'s'+i,[...B,...E,h,rd]);continue}const dc=(q.c1-q.c0)*f,dx=(q.x1-q.x0)*f/2,dz=(q.z1-q.z0)*f,n=rd<.8?0:Math.max(1,Math.min(24,Math.ceil(Math.max(Math.abs(dc)/4,Math.abs(dx)>1e-6&&Math.abs(dz)>1e-6?Math.abs(dz):0))));
+if(rd<.8){if(Math.min(q.x0,q.x0+dx*2)/2<emRs(q.z0))G.push([q.z0,q.c0,q.z0+dz,q.c0+dc,rd]);continue}
+if(S3.hel[q.t]){const h=Math.min(q.x0/2,q.x0/2+dx),Rs=emRs(q.z0),D=Math.PI/180;if(h<Rs)W.push([q.z0,q.c0*D,q.z0+dz,(q.c0+dc)*D,h,rd,Rs]);continue}
+for(let j=0;j<n;j++){const a=j/n,b=(j+1)/n,za=q.z0+dz*a,zb=q.z0+dz*b,h=Math.min(q.x0/2+dx*a,q.x0/2+dx*b);if(h>=R)continue;A.push([Math.min(za,zb),Math.max(za,zb),h,(q.c0+dc*(a+b)/2)*Math.PI/180,rd])}}
+const L=[];for(let i=A.length-1;i>=0;i--){const a=A[i];if(!L.some(b=>Math.abs(b[3]-a[3])<1e-6&&b[4]>=a[4]&&b[2]<=a[2]+1e-9&&b[0]<=a[0]+1e-9&&b[1]>=a[1]-1e-9)){for(let k=L.length-1;k>=0;k--){const b=L[k];if(Math.abs(b[3]-a[3])<1e-6&&a[4]>=b[4]&&a[2]<=b[2]+1e-9&&a[0]<=b[0]+1e-9&&a[1]>=b[1]-1e-9)L.splice(k,1)}L.push(a)}}
+L.length=Math.min(L.length,EMN);let Q=[...F.values()];Q=Q.filter((a,i)=>!Q.some((b,j)=>j!==i&&b[5]>=a[5]&&b[4]<=a[4]+1e-9&&(j>i||b[4]<a[4]-1e-9||b[5]>a[5])&&[[a[0],a[1]],[a[2],a[3]]].every(P=>{const x=b[2]-b[0],y=b[3]-b[1],l=x*x+y*y,t=l>1e-9?Math.max(0,Math.min(1,((P[0]-b[0])*x+(P[1]-b[1])*y)/l)):0;return Math.hypot(P[0]-b[0]-x*t,P[1]-b[1]-y*t)<1e-4}))).slice(-EMN);const Y=W.filter((a,i)=>!W.some((b,j)=>j!==i&&b[5]>=a[5]&&b[4]<=a[4]+1e-9&&(j>i||b[4]<a[4]-1e-9)&&[[a[0],a[1]],[a[2],a[3]]].every(P=>{const R=b[6],x=b[2]-b[0],y=(b[3]-b[1])*R,u=P[0]-b[0],v=(P[1]-b[1])*R,l=x*x+y*y,t=l>1e-9?Math.max(0,Math.min(1,(u*x+v*y)/l)):0;return Math.hypot(u-x*t,v-y*t)<1e-3}))).slice(-12);const sig=JSON.stringify([L,Q,Y,G.length,G[G.length-1]]);if(sig===S3.ms)return;S3.ms=sig;S3.hit=true;EMU.mN.value=L.length;s3Clear(S3.mg);
+if(G.length)emGrava(G);EMU.hN.value=Y.length;Y.forEach((a,i)=>{EMU.hA.value[i].set(a[0],a[1],a[2],a[3]);EMU.hB.value[i].set(a[4],a[5],a[6]);emHel(a,Math.max(emRs(a[0]),emRs(a[2]),emRs((a[0]+a[2])/2))+.12)});EMU.fN.value=Q.length;Q.forEach((a,i)=>{EMU.fA.value[i].set(a[0],a[1],a[2],a[3]);EMU.fB.value[i].set(a[4],a[5]);emCav([a[0],a[1]],[a[2],a[3]],a[4],zt+.5,a[5],(p,q,u)=>[u,p,q])});
+L.forEach((a,i)=>{EMU.mA.value[i].set(a[0],a[1],a[2],a[3]);EMU.mR.value[i]=a[4];const cs=Math.cos(a[3]),sn=Math.sin(a[3]);emCav([a[0],0],[a[1],0],a[2],R+.5,a[4],(x,v,u)=>[x,u*cs+v*sn,-u*sn+v*cs])})}
+// cavidade: contorno arredondado de A ate B (raio rd), do fundo h ate H; map leva (p,q,altura) para a peca
+function emCav(A,B,h,H,rd,map){const f0=Math.atan2(B[1]-A[1],B[0]-A[0]),K=20,o=[],P=[],N=[],X=[],pt=(x,y,u)=>P.push(...map(x,y,u)),nm=(x,y,u)=>N.push(...map(x,y,u));
+for(let k=0;k<=K;k++)o.push([B,f0-Math.PI/2+Math.PI*k/K]);for(let k=0;k<=K;k++)o.push([A,f0+Math.PI/2+Math.PI*k/K]);o.push(o[0]);
+for(const[c,f]of o)for(const u of[h,H]){pt(c[0]+rd*Math.cos(f),c[1]+rd*Math.sin(f),u);nm(-Math.cos(f),-Math.sin(f),0)}
+for(let k=0;k<o.length-1;k++){const s=k*2;X.push(s,s+2,s+1,s+1,s+2,s+3)}
+const b=P.length/3;pt((A[0]+B[0])/2,(A[1]+B[1])/2,h);nm(0,0,1);for(const[c,f]of o){pt(c[0]+rd*Math.cos(f),c[1]+rd*Math.sin(f),h);nm(0,0,1)}for(let k=1;k<o.length;k++)X.push(b,b+k,b+k+1);
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setIndex(X);const m=new THREE.Mesh(g,S3.cavMat);m.frustumCulled=false;S3.mg.add(m)}
+function emHel(a,H){const[z0,c0,z1,c1,h,rd,Rs]=a,A=[z0,c0*Rs],B=[z1,c1*Rs],l=Math.hypot(B[0]-A[0],B[1]-A[1]),f0=l>1e-9?Math.atan2(B[1]-A[1],B[0]-A[0]):0,n=Math.max(1,Math.ceil(Math.abs(c1-c0)*60)),o=[],P=[],N=[],X=[];
+const pt=(z,s,u,nz,ns,nu)=>{const f=s/Rs,c=Math.cos(f),q=Math.sin(f);P.push(z,u*c,-u*q);N.push(nz,nu*c-ns*q,-nu*q-ns*c);return P.length/3-1},K=16;
+const lado=(p,q,f)=>{for(let j=1;j<n;j++)o.push([p[0]+(q[0]-p[0])*j/n+rd*Math.cos(f),p[1]+(q[1]-p[1])*j/n+rd*Math.sin(f),f])},ponta=(c,f)=>{for(let k=0;k<=K;k++){const g=f+Math.PI*k/K;o.push([c[0]+rd*Math.cos(g),c[1]+rd*Math.sin(g),g])}};
+ponta(B,f0-Math.PI/2);lado(B,A,f0+Math.PI/2);ponta(A,f0+Math.PI/2);lado(A,B,f0-Math.PI/2);o.push(o[0]);
+for(const[z,s,f]of o)for(const u of[h,H])pt(z,s,u,-Math.cos(f),-Math.sin(f),0);for(let k=0;k<o.length-1;k++){const s=k*2;X.push(s,s+2,s+1,s+1,s+2,s+3)}
+for(const[c,f]of[[B,f0-Math.PI/2],[A,f0+Math.PI/2]]){const m=pt(c[0],c[1],h,0,0,1);for(let k=0;k<=K;k++){const g=f+Math.PI*k/K;pt(c[0]+rd*Math.cos(g),c[1]+rd*Math.sin(g),h,0,0,1);if(k)X.push(m,m+k,m+k+1)}}
+if(l>1e-9)for(let j=0;j<=n;j++){const z=A[0]+(B[0]-A[0])*j/n,s=A[1]+(B[1]-A[1])*j/n;let k;for(const v of[-1,-.5,0,.5,1])k=pt(z-Math.sin(f0)*rd*v,s+Math.cos(f0)*rd*v,h,0,0,1);if(j)for(let i=0;i<4;i++){const b=k-4+i;X.push(b-5,b-4,b,b,b-4,b+1)}}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setIndex(X);const m=new THREE.Mesh(g,S3.cavMat);m.frustumCulled=false;S3.mg.add(m)}
+function emRm(z){const c=S3.cut;if(S3.rmK===z&&S3.rmC===c)return S3.rmV;let m=0;for(let k=Math.max(0,Math.floor((z-c.z0)/c.dz));k<c.n;k++)m=Math.max(m,c.rt[k]);S3.rmK=z;S3.rmC=c;return S3.rmV=m}
+function emRs(z){const c=S3.cut,k=Math.round((z-c.z0)/c.dz);return c.rt[Math.max(0,Math.min(c.n-1,k))]}
+function emGrava(L){const P=[],N=[],X=[],D=Math.PI/180,v=(z,a,r)=>{const cs=Math.cos(a),sn=Math.sin(a);P.push(z,r*cs,-r*sn);N.push(0,cs,-sn);return P.length/3-1};
+for(const[z0,c0,z1,c1,w]of L){const R=emRs(z0),r=R+.02,dz=z1-z0,ds=(c1-c0)*D*R,l=Math.hypot(dz,ds);
+for(const[z,c]of l<1e-6?[[z0,c0]]:[[z0,c0],[z1,c1]]){const m=v(z,c*D,r+.004);for(let i=0;i<=14;i++)v(z+w*Math.cos(i/7*Math.PI),c*D+w*Math.sin(i/7*Math.PI)/R,r+.004);for(let i=1;i<=14;i++)X.push(m,m+i,m+i+1)}
+if(l<1e-6)continue;const n=Math.max(1,Math.ceil(Math.abs(c1-c0)/2)),pz=-ds/l*w,ps=dz/l*w/R;for(let j=0;j<=n;j++){const z=z0+dz*j/n,a=(c0+(c1-c0)*j/n)*D,k=v(z+pz,a+ps,r);v(z-pz,a-ps,r);if(j)X.push(k-2,k-1,k,k,k-1,k+1)}}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setIndex(X);
+if(!S3.grMat)S3.grMat=new THREE.MeshStandardMaterial({color:0x141a21,metalness:.1,roughness:.75,envMapIntensity:.2,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});const m=new THREE.Mesh(g,S3.grMat);m.frustumCulled=false;S3.mg.add(m)}
+function emMillTool(d,ax){const g=new THREE.Group(),sp=new THREE.Group(),r=d/2,V=[],X=[],NA=72,NL=40,H=22;
+for(let j=0;j<=NL;j++)for(let i=0;i<=NA;i++){const a=i/NA*2*Math.PI,y=H*j/NL,c=Math.cos(4*(a-y/d*1.9)),q=r*(1-.36*Math.pow(Math.max(0,c),1.5));V.push(q*Math.cos(a),y,q*Math.sin(a))}
+for(let j=0;j<NL;j++)for(let i=0;i<NA;i++){const s=j*(NA+1)+i;X.push(s,s+NA+1,s+1,s+1,s+NA+1,s+NA+2)}
+const b=V.length/3;V.push(0,.15,0);for(let i=0;i<NA;i++)X.push(b,i,i+1);
+const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(V,3));G.setIndex(X);G.computeVertexNormals();
+const cy=(r1,r2,h,y,m,n)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,h,n||48),m);c.position.y=y+h/2;c.castShadow=true;return c},st=s3Mat(0xb4bcc6,.95,.25),dk=s3Mat(0x39424f,.8,.4),cb=s3Mat(0x8a7a55,.85,.3,{side:THREE.DoubleSide});
+const c0=new THREE.Mesh(G,cb);c0.castShadow=true;if(d<2)sp.add(cy(r,r,2.5,0,cb,24),cy(r,2,4,2.5,cb,24),cy(2,2,27,6.5,st,32));else sp.add(c0,cy(r,r,12,H,st));sp.add(cy(13,16,5,33,dk),cy(16,16,15,38,st,12),cy(18,18,4,53,dk));g.add(sp);g.userData.sp=sp;
+const bd=(w,h,q,y,m)=>{const c=new THREE.Mesh(new THREE.BoxGeometry(w,h,q),m);c.position.y=y+h/2;c.castShadow=c.receiveShadow=true;g.add(c)};g.add(cy(23,23,6,57,st));bd(52,42,62,63,s3Mat(0x8793a3,.85,.35));if(ax){bd(60,38,64,102,s3Mat(0x5a6675,.8,.4));g.rotation.z=-Math.PI/2;return g}bd(56,12,70,96,s3Mat(0x5a6675,.8,.4));g.add(s3Nozzle());return g}
+function emSpinTool(p,R,dt){if(!p||!SIM.play||!R||!R.live)return;const a=S3.st[p.t],s=a&&a.tool.userData.sp;if(s)s.rotation.y-=Math.sign(R.rpm)*Math.min(26,Math.abs(R.rpm)/100)*dt}
 function s3Kick(){if(S3.frame)return;S3.frame=requestAnimationFrame(()=>{S3.frame=0;if(SIM.v3&&SIM.data&&!$('#simbox').hidden)s3Update()})}
 function showView(v){SIM.v3=v==='3'&&S3.ok;if(v==='3'&&!S3.ok)v='2';document.querySelectorAll('#vsw button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));$('#sim3').hidden=v!=='3';$('#sim2').hidden=v!=='2';$('#s3hud').hidden=v!=='3';$('#s3tools').hidden=v!=='3';if(v==='3'&&SIM.data)S3.fitDone=false;if(SIM.data)simDraw()}
 
@@ -1226,7 +1662,7 @@ if(!/[XZUW]\s*-?[\d.]/i.test(simClean(txt.replace(/\n/g,' ')))){el('nst').textCo
 el('mode').value='lathe';el('mode').onchange({target:el('mode')});demoAj(!!demo);setFile(new File([txt],nome));await run();showTab('s');
 const D=SIM.data;if(!D||SIM.progs.orig!==txt||!D.segs.length){el('nst').textContent=nome+': não consegui simular este programa.';el('nkp').textContent='';el('nmsg').textContent='';return}
 const cv=SIM.progs.conv.split('\n').filter(x=>x.trim()),cy=cv.map(simClean).filter(x=>/G7[0-4](?!\d).*P.*Q|G7[56](?!\d).*[XZ]|G8[1-9](?!\d).*Z|G9[024](?!\d).*[XZ].*F/.test(x)).length,zm=Math.min(...D.segs.filter(q=>q.k==='f').map(q=>Math.min(q.z0,q.z1))),n1=v=>String(+v.toFixed(1)).replace('.',',');
-el('nst').textContent=(demo?'exemplo: eixo M20 com canais':nome)+' lido.';
+el('nst').textContent=(demo?'exemplo: eixo M20 completo, com ferramenta acionada':nome)+' lido.';
 el('nkp').replaceChildren(...[[D.tools.length,'ferramentas'],[cy,'ciclos Fanuc'],[txt.split('\n').filter(x=>x.trim()).length,'linhas lidas'],[cv.length,'linhas com ciclos'],['Ø'+n1(D.stock.R*2)+'×'+n1(D.stock.zt-D.stock.zr),'bruto (mm)'],[isFinite(zm)?'Z'+n1(zm):'-','Z mais fundo']].map(([a,b])=>{const d=document.createElement('div'),x=document.createElement('b'),y=document.createElement('span');x.textContent=a;y.textContent=b;d.append(x,y);return d}));
 if(D.warn)say(D.warn);else say('Leitura sem avisos. '+D.segs.length+' movimentos.',1);
 const t0=Date.now(),q=()=>{if(S3.ready&&S3.fitDone&&S3.data===SIM.data){if(!SIM.ax0){SIM.ax0=1;el('s3Axes').click()}simDraw();if(!SIM.play)el('simPlay').click()}else if(Date.now()-t0<20000){simDraw();setTimeout(q,200)}};q()}
@@ -1235,3 +1671,4 @@ dz.onclick=()=>nf.click();dz.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.pr
 dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');arq(e.dataTransfer.files[0])};
 el('ngo').onclick=()=>ler(el('npaste').value,'programa colado');el('nex').onclick=()=>{el('npaste').value='';ler(SAMPLE_L,'exemplo.nc',1)};
 addEventListener('load',()=>setTimeout(()=>ler(SAMPLE_L,'exemplo.nc',1),200))}</script>
+<style>.emb .simcv::after,.emb .cvw::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:12px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27340%27%20height%3D%27220%27%3E%3Cg%20fill%3D%27%23fff%27%20fill-opacity%3D%270.11%27%20font-family%3D%27Arial%27%20font-weight%3D%27700%27%20font-size%3D%2734%27%3E%3Ctext%20x%3D%27170%27%20y%3D%27110%27%20text-anchor%3D%27middle%27%20transform%3D%27rotate%28-22%20170%20110%29%27%3EGustavo%20Gois%3C/text%3E%3C/g%3E%3C/svg%3E")}.emb .cwb,.emb #kcode,.emb pre{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27250%27%20height%3D%27130%27%3E%3Cg%20fill%3D%27%23fff%27%20fill-opacity%3D%270.07%27%20font-family%3D%27Arial%27%20font-weight%3D%27700%27%20font-size%3D%2722%27%3E%3Ctext%20x%3D%27125%27%20y%3D%2765%27%20text-anchor%3D%27middle%27%20transform%3D%27rotate%28-22%20125%2065%29%27%3EGustavo%20Gois%3C/text%3E%3C/g%3E%3C/svg%3E")}#s3hud,#khud{z-index:2}</style>
