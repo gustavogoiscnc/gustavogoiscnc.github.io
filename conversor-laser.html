@@ -1652,7 +1652,7 @@ function prepare() {
   const odA = cutR.length ? Math.max(6, 2 * cutR[cutR.length >> 1]) : 60, cxA = xmin - 40, lenA = xmax - cxA + 60;
   $('kod').placeholder = 'auto ' + odA.toFixed(1); $('klen').placeholder = 'auto ' + Math.round(lenA); $('kcx').placeholder = 'auto ' + Math.round(cxA);
   fit.od = P.auto ? odA : num(P.od, odA);
-  const SAI = EMB ? 230 : 0;
+  const SAI = EMB ? 82 : 0;
   fit.cx = P.auto ? cxA - SAI : num(P.cx, cxA);
   fit.len = P.auto ? lenA + SAI : num(P.len, lenA);
   fit.w = Math.min(num(P.w, 3), fit.od / 2 - .5);
