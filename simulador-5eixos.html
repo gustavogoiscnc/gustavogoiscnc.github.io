@@ -120,7 +120,7 @@ const paraW=(q,b,c)=>fr==='W'?q.slice():P2W(fr==='P'?mul(q):q,b,c),deW=(w,b,c)=>
 const muda=f=>{fecha();const w=paraW([x,y,z],B,C);f();[x,y,z]=deW(w,B,C);px=x;py=y;pz=z};
 const vf=()=>Math.max(12,Math.min(78,26*Math.sqrt(Math.max(F,1)/1000)));
 const add=(X,Y,Z,k,cor)=>{const l=Math.hypot(X-x,Y-y,Z-z),g5=Math.max(Math.abs(tb-B),Math.abs(tc-C));if(l<1e-7&&g5<1e-7)return;const a=[x,y,z],b=[X,Y,Z],wa=paraW(a,B,C),wb=paraW(b,tb,tc);if(tb<-5.01||tb>110.01)av.add('B fora do curso da mesa (de -5 a 110 graus) na linha '+(ln+1)+'.');
-segs.push({a,b,wa,wb,pa:W2P(wa,B,C),pb:W2P(wb,tb,tc),b0:B,b1:tb,c0:C,c1:tc,tcp:fr==='T',tp:fr,k,t,ln,S,dir,F:k==='r'?0:F,cool,tl:k==='r'?Math.max(.03,l/300,g5/95):Math.max(l/(cor||vf()),g5/75)});real+=k==='r'?Math.max(l/24000*60,g5/150):Math.max(l/Math.max(F,1)*60,g5/180);x=X;y=Y;z=Z;B=tb;C=tc};
+segs.push({a,b,wa,wb,pa:W2P(wa,B,C),pb:W2P(wb,tb,tc),b0:B,b1:tb,c0:C,c1:tc,tcp:fr==='T',tp:fr,k,t,ln,S,dir,F:k==='r'?0:F,cool,tl:T[t]&&T[t].k==='probe'?(k==='r'?Math.max(.05,l/330,g5/60):Math.max(l/13,g5/40)):k==='r'?Math.max(.03,l/300,g5/95):Math.max(l/(cor||vf()),g5/75)});real+=k==='r'?Math.max(l/24000*60,g5/150):Math.max(l/Math.max(F,1)*60,g5/180);x=X;y=Y;z=Z;B=tb;C=tc};
 const par=()=>{const w=paraW([x,y,z],B,C),p=W2P(w,B,C);return{wa:w,wb:w,pa:p,pb:p,b0:B,b1:B,c0:C,c1:C,tcp:false,tp:fr}};
 const dw=s=>{segs.push({a:[x,y,z],b:[x,y,z],...par(),k:'d',t,ln,S,dir,F,cool,tl:Math.min(.4,Math.max(.12,s))});real+=s};
 // arco em qualquer plano; e = [i,j,k] dos eixos (dois do plano + linear)
@@ -177,7 +177,8 @@ fecha();if(wcs.size>1)av.add('Mais de um zero-peça (G54 a G59): simulei todos n
 if(!br){let R=10,z0=1e9,z1=-1e9;for(const q of segs){if(q.k!=='f')continue;const d=T[q.t]?T[q.t].d/2:5;for(const p of[q.pa,q.pb]){z0=Math.min(z0,p[2]);z1=Math.max(z1,p[2]);R=Math.max(R,Math.hypot(p[0],p[1])-d*.5)}}br=[Math.round(R*2),Math.floor(z0-12),1];if(!opc.br)av.add('Cilindro bruto estimado pelo percurso. Confira as medidas em Ajustes da máquina.')}
 if(opc.br)br=opc.br;// magazine: alojamento de cada ferramenta e percurso da corrente, com memoria aleatoria
 const AL={},ini0={},usa=new Set();for(const q of ord){let k=(q*7)%NAL;while(usa.has(k))k=(k+1)%NAL;usa.add(k);AL[q]=ini0[q]=k}let ca=0;for(const q of segs){if(q.k!=='t')continue;const al=AL[q.t]===undefined?0:AL[q.t];let d=((al-ca)%NAL+NAL)%NAL;if(d>NAL/2)d-=NAL;q.mg={antes:Object.assign({},AL),de:ca,d,al};q.t1=.45+Math.abs(d)*.055;q.tl=q.t1+2.7;ca=al;if(q.de&&q.de!==q.t)AL[q.de]=al;delete AL[q.t]}
-{let c=0;for(const q of segs)if(q.k!=='t')c+=q.tl;const K=Math.max(1,c/235);for(const q of segs)if(q.k!=='t')q.tl/=K}
+// o apalpador nao entra na compressao de tempo do corte: anda no ritmo dele
+{let c=0,m=0,cor=false;const G=segs.map(q=>{if(q.k==='t')return 0;if(T[q.t]&&T[q.t].k==='probe')return cor?3:2;if(q.k==='f')cor=true;return 1});segs.forEach((q,i)=>{if(G[i]===1)c+=q.tl;if(G[i]===3)m+=q.tl});const K=Math.max(1,c/227),K3=Math.max(1,m/18);segs.forEach((q,i)=>{if(G[i]===1)q.tl/=K;if(G[i]===3)q.tl/=K3})}
 const cum=[];let tot=0;for(const s of segs){tot+=Math.max(1e-6,s.tl);cum.push(tot)}
 return{al0:ini0,lines:L,segs,cum,total:tot,T,ord,br,av:[...av],real,ciclos:nciclo.size,cinco:[...nst],blocos:nblk}}
 
