@@ -1652,8 +1652,9 @@ function prepare() {
   const odA = cutR.length ? Math.max(6, 2 * cutR[cutR.length >> 1]) : 60, cxA = xmin - 40, lenA = xmax - cxA + 60;
   $('kod').placeholder = 'auto ' + odA.toFixed(1); $('klen').placeholder = 'auto ' + Math.round(lenA); $('kcx').placeholder = 'auto ' + Math.round(cxA);
   fit.od = P.auto ? odA : num(P.od, odA);
-  fit.cx = P.auto ? cxA : num(P.cx, cxA);
-  fit.len = P.auto ? lenA : num(P.len, lenA);
+  const SAI = EMB ? 150 : 0;
+  fit.cx = P.auto ? cxA - SAI : num(P.cx, cxA);
+  fit.len = P.auto ? lenA + SAI : num(P.len, lenA);
   fit.w = Math.min(num(P.w, 3), fit.od / 2 - .5);
   fit.R = fit.od / 2;
   /* passos finos: C e A/B interpolados, percurso no referencial do tubo */

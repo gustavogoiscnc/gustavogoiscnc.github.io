@@ -261,47 +261,126 @@ code{font:12px "IBM Plex Mono",monospace;background:var(--bg);padding:1px 5px;bo
 const $=s=>document.querySelector(s);
 let FILE=null,BLOB=null,GN={ok:0,dr:0,g94:0,no:[]};
 const SAMPLE_L=`O1000;
-(PROGRAMADOR EXEMPLO);
+(PECA DEMONSTRATIVA - EIXO M20X2.5);
+(BRUTO D50 X 150);
 G17 G21 G40 G90 G95;
 G0 X250 Z250 T00;
-( EXTERNA );
-T0101;
+T0101 (TORNEAMENTO EXTERNO);
 G97 S1200 M3;
-G0 X36.6 Z2.;
-Z1.8;
-X34.6;
+G0 X54. Z3.;
 Z0.;
-G1 X30.6 F.2;
-X-1.6;
-X2.024 Z1.012 F.12;
-G0 X30.934;
-Z4.8;
-X28.934;
-Z3.8;
-G1 Z1.8 F.3;
-Z-13.0 F.2;
-X29.358 Z-12.788 F.12;
-G0 Z3.8;
-X27.266;
-G1 Z1.8 F.3;
-Z-13.0 F.4;
-X27.69 Z-12.788 F.12;
+G1 X-1.6 F.2;
 G0 Z2.;
-X20.0;
-G1 Z0. F.15;
-X22.0;
-X24.0 Z-1.0;
-Z-13.0;
-X25.4;
-X29.33 Z-14.134;
-X30.0 F.12;
-G0 X35 Z5;
+G0 X47.;
+G1 Z-89.9 F.25;
+X47.4 Z-89.7;
+G0 Z2.;
+G0 X44.;
+G1 Z-77.9 F.25;
+X44.4 Z-77.7;
+G0 Z2.;
+G0 X41.;
+G1 Z-77.9 F.25;
+X41.4 Z-77.7;
+G0 Z2.;
+G0 X38.;
+G1 Z-47.6 F.25;
+X38.4 Z-47.4;
+G0 Z2.;
+G0 X35.;
+G1 Z-44.6 F.25;
+X35.4 Z-44.4;
+G0 Z2.;
+G0 X32.;
+G1 Z-41.6 F.25;
+X32.4 Z-41.4;
+G0 Z2.;
+G0 X29.;
+G1 Z-38.6 F.25;
+X29.4 Z-38.4;
+G0 Z2.;
+G0 X26.;
+G1 Z-23.9 F.25;
+X26.4 Z-23.7;
+G0 Z2.;
+G0 X23.;
+G1 Z-23.9 F.25;
+X23.4 Z-23.7;
+G0 Z2.;
+G0 X20.;
+G1 Z-1.75 F.25;
+X20.4 Z-1.55;
+G0 Z2.;
+G0 X17.;
+G1 Z-0.25 F.25;
+X17.4 Z-0.05;
+G0 Z2.;
+G0 X16.;
+G1 Z0. F.12;
+X20. Z-2.;
+Z-24.;
+X26.;
+X28. Z-25.;
+Z-38.;
+X40. Z-50.;
+Z-78.;
+X44.;
+X46. Z-79.;
+Z-90.;
+X50.;
+X52.;
+G0 X55. Z5.;
 G0 X250 Z250 T00;
-T0202 (BROCA DE CENTRO);
+T0303 (BROCA DE CENTRO);
+G97 S1500 M3;
+G0 X0 Z5.;
+G1 Z-5. F.05;
+G0 Z5.;
+G0 X250 Z250 T00;
+T0505 (BROCA D10);
+G97 S1100 M3;
+G0 X0 Z5.;
+G1 Z-10. F.12;
+G0 Z5.;
+G0 Z-9.;
+G1 Z-20. F.12;
+G0 Z5.;
+G0 Z-19.;
+G1 Z-30. F.12;
+G0 Z5.;
+G0 Z-29.;
+G1 Z-40. F.12;
+G0 Z5.;
+G0 X250 Z250 T00;
+T0707 (BEDAME 3MM - CANAIS);
+G97 S900 M3;
+(SAIDA DE ROSCA);
+G0 X30. Z-24.;
+G1 X16. F.08;
+G0 X30.;
+Z-23.;
+G1 X16.;
+G0 X44.;
+(3 CANAIS IGUAIS);
+G0 Z-56.;
+G75 R0.5;
+G75 X32. Z-70. P2000 Q7000 F0.08;
+(CANAL LARGO);
+G0 X50.;
+Z-88.;
+G1 X40. F.08;
+G0 X50.;
+Z-86.;
+G1 X40.;
+Z-88. F.1;
+G0 X55.;
+G0 X250 Z250 T00;
+T0909 (ROSCA EXTERNA M20X2.5);
 G97 S700 M3;
-G0 X0 Z5;
-G1 Z-5 F.05;
-G0 Z5;
+G0 X24. Z6.;
+G76 P010060 Q100 R0.05;
+G76 X16.933 Z-21.5 P1534 Q400 F2.5;
+G0 X30. Z6.;
 G0 X250 Z250 T00;
 M5;
 M30;`;
@@ -310,11 +389,12 @@ drop.onclick=()=>fi.click();
 drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};
 drop.ondragleave=()=>drop.classList.remove('on');
-drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');setFile(e.dataTransfer.files[0])};
-fi.onchange=()=>setFile(fi.files[0]);
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');demoAj(false);setFile(e.dataTransfer.files[0])};
+fi.onchange=()=>{demoAj(false);setFile(fi.files[0])};
 function setFile(f){if(!f)return;FILE=f;$('#fn').textContent=f.name+' ('+(f.size/1048576).toFixed(2)+' MB)';$('#go').disabled=false}
 $('#mode').onchange=e=>{const L=e.target.value==='lathe';$('#lt').hidden=!L;$('#mt').hidden=L;$('#nn').checked=L};
-$('#ex').onclick=()=>{$('#mode').value='lathe';$('#mode').onchange({target:$('#mode')});setFile(new File([SAMPLE_L],'exemplo.nc'));run()};
+const DEMO={simSl:'150',simSz:'1'};function demoAj(on){for(const k in DEMO){const e=$('#'+k);if(on)e.value=DEMO[k];else if(e.value===DEMO[k])e.value=''}SIM.lib=on?{5:{id:'drill_ind',d:10},7:{id:'groove',d:3}}:{}}
+$('#ex').onclick=()=>{demoAj(true);$('#mode').value='lathe';$('#mode').onchange({target:$('#mode')});setFile(new File([SAMPLE_L],'exemplo.nc'));run()};
 $('#go').onclick=run;
 $('#dl').onclick=async()=>{if(!BLOB)return;
 try{const d=await claude.use('downloads');if(!d){$('#st').textContent='Download indisponível aqui. Abra a página no navegador.';return}
@@ -626,7 +706,7 @@ add(xs,pz,xs,zs,'r',ln,1);cx=xs;cz=zs;continue}
 if(has(94)&&hasXZ){const xe=w.X!==undefined?w.X:cx,ze=w.Z!==undefined?w.Z:cz;add(cx,cz,cx,ze,'r',ln,1);add(cx,ze,xe,ze,'f',ln,1);add(xe,ze,xe,cz,'r',ln,1);add(xe,cz,cx,cz,'r',ln,1);continue}
 if((has(81)||has(83))&&w.Z!==undefined){const rz=w.R!==undefined?w.R:cz;add(cx,cz,cx,rz,'r',ln,1);add(cx,rz,cx,w.Z,'f',ln,1);add(cx,w.Z,cx,cz,'r',ln,1);continue}
 if(has(76)){if(!hasXZ)continue;const xe=w.X!==undefined?w.X:cx,ze=w.Z!==undefined?w.Z:cz,N=8;
-for(let k=0;k<N;k++){const x=cx-(cx-xe)*Math.sqrt((k+1)/N);add(cx+2,cz,x,cz,'r',ln,1);add(x,cz,x,ze,'f',ln,1);add(x,ze,cx+2,ze,'r',ln,1);add(cx+2,ze,cx+2,cz,'r',ln,1)}continue}
+for(let k=0;k<N;k++){const x=cx-(cx-xe)*Math.sqrt((k+1)/N);add(cx+2,cz,x,cz,'r',ln,1);add(x,cz,x,ze,'f',ln,1);if(w.F>0)segs[segs.length-1].th=w.F;add(x,ze,cx+2,ze,'r',ln,1);add(cx+2,ze,cx+2,cz,'r',ln,1)}continue}
 if(has(80)||has(70)||has(71)||has(72))continue;
 if(w.X===undefined&&w.Z===undefined&&w.U===undefined&&w.W===undefined)continue;
 let nx=cx,nz=cz;if(w.X!==undefined)nx=w.X;if(w.Z!==undefined)nz=w.Z;if(w.U!==undefined)nx=cx+w.U;if(w.W!==undefined)nz=cz+w.W;
@@ -966,11 +1046,11 @@ if(S3.mod.turret&&S3.mod.tools){
   const tag=new THREE.Mesh(new THREE.BoxGeometry(2.4,18,26),new THREE.MeshStandardMaterial({color:simTool(t),metalness:.2,roughness:.5,emissive:0x000000}));tag.position.set(-1.1,-66,0);sgp.add(tag);
   S3.st[t]={sgp,tool,tag,k,e}}}
 S3.cutInit();s3Fit(true)}
-S3.cutInit=function(){const D=SIM.data,st=D.stock;let dz=S3C.dz;const L=st.zt-st.zr;if(L/dz>5000)dz=L/5000;const n=Math.max(2,Math.ceil(L/dz)+1);
+S3.cutInit=function(){const D=SIM.data,st=D.stock;let dz=D.segs.some(q=>q.th)?.125:S3C.dz;const L=st.zt-st.zr;if(L/dz>5000)dz=L/5000;const n=Math.max(2,Math.ceil(L/dz)+1);
 S3.cut={dz,n,z0:st.zr,rt:new Float32Array(n).fill(st.R),rb:new Float32Array(n),to:new Uint8Array(n),i:0,f:0}};
 // ---------- bruto: remoção de material conforme o tipo da ferramenta ----------
 function s3CutSeg(i,f0,f1){const c=S3.cut,q=SIM.data.segs[i];if(q.k==='r'||q.rt||f1<=f0)return;
-const cf=S3.cfg[q.t]||{mode:'od',d:0};if(cf.mode==='thread')return;
+const cf=S3.cfg[q.t]||{mode:'od',d:0};if(cf.mode==='thread'){if(q.th&&q.x0>0){const p=q.th,zs=q.z0+(q.z1-q.z0)*f0,ze=q.z0+(q.z1-q.z0)*f1,a=Math.max(0,Math.ceil((Math.min(zs,ze)-c.z0)/c.dz)),b=Math.min(c.n-1,Math.floor((Math.max(zs,ze)-c.z0)/c.dz));for(let k=a;k<=b;k++){const u=(((c.z0+k*c.dz-q.z1)/p)%1+1)%1,r=q.x0/2+Math.max(0,Math.abs(u-.5)*p-p/16)*1.732;if(c.rt[k]>r){c.rt[k]=r;c.to[k]=1;S3.dirty=S3.hit=true}}}return}
 const xa=q.x0+(q.x1-q.x0)*f0,za=q.z0+(q.z1-q.z0)*f0,xb=q.x0+(q.x1-q.x0)*f1,zb=q.z0+(q.z1-q.z0)*f1,ra=xa/2,rb=xb/2;
 const col=z=>Math.round((z-c.z0)/c.dz);
 if(cf.mode==='drill'){if(Math.abs(xa)<1e-6&&Math.abs(xb)<1e-6){const rd=Math.max(.8,(cf.d||6)/2),i0=Math.max(0,col(Math.min(za,zb)));for(let k=i0;k<c.n;k++){if(c.rb[k]<rd){c.rb[k]=rd;c.to[k]=1;S3.dirty=S3.hit=true}}}return}
@@ -979,14 +1059,14 @@ const lb=cf.mode==='groove'?(cf.d||3.1):S3C.Lb;
 const apply=(z,r)=>{const a=Math.max(0,Math.ceil((z-c.z0)/c.dz)),b=Math.min(c.n-1,Math.floor((z+lb-c.z0)/c.dz));if(r<0)r=0;for(let k=a;k<=b;k++){if(c.rt[k]>r){c.rt[k]=r;c.to[k]=1;S3.dirty=S3.hit=true}}};
 const dzz=Math.abs(zb-za),drr=Math.abs(rb-ra);
 if(dzz<1e-9||drr<1e-9){const zl=Math.min(za,zb),zh=Math.max(za,zb),r=Math.min(ra,rb);const a=Math.max(0,Math.ceil((zl-c.z0)/c.dz)),b=Math.min(c.n-1,Math.floor((zh+lb-c.z0)/c.dz));const rr=Math.max(0,r);for(let k=a;k<=b;k++){if(c.rt[k]>rr){c.rt[k]=rr;c.to[k]=1;S3.dirty=S3.hit=true}}return}
-const m=Math.max(2,Math.ceil(Math.max(dzz,drr)/(c.dz*.8)));for(let j=0;j<=m;j++)apply(za+(zb-za)*j/m,ra+(rb-ra)*j/m)}
+const m=Math.max(2,Math.ceil(Math.max(dzz,drr)/(c.dz*.8)));if(dzz>1e-9){const zl=Math.min(za,zb),zh=Math.max(za,zb),k1=Math.floor((zh-c.z0)/c.dz);for(let k=Math.ceil((zl-c.z0)/c.dz);k<=k1;k++){const z=c.z0+k*c.dz;apply(z,ra+(rb-ra)*(z-za)/(zb-za))}}for(const[z,q2]of[[za,ra],[zb,rb]])apply(z,q2)}
 function s3CutTo(p){const c=S3.cut,D=SIM.data;let ti=p.i,tf=p.f;
 if(ti<c.i||(ti===c.i&&tf<c.f)){c.rt.fill(D.stock.R);c.rb.fill(0);c.to.fill(0);c.i=0;c.f=0;S3.dirty=true}
 while(c.i<ti){s3CutSeg(c.i,c.f,1);c.i++;c.f=0}
 s3CutSeg(ti,c.f,tf);c.f=tf}
 function s3Stock(){const c=S3.cut,D=SIM.data;s3Clear(S3.wp);
 let a=-1,b=-1;for(let k=0;k<c.n;k++){if(c.rt[k]>c.rb[k]+1e-4){if(a<0)a=k;b=k}else if(a>=0)break}
-if(a<0)return;const stp=c.n>1500?Math.ceil(c.n/1500):2,idx=[];for(let k=a;k<=b;k+=stp)idx.push(k);if(idx[idx.length-1]!==b)idx.push(b);
+if(a<0)return;const kp=new Uint8Array(c.n),mk=k=>{for(let j=Math.max(a,k-2);j<=Math.min(b,k+2);j++)kp[j]=1};mk(a);mk(b);for(let k=a+1;k<=b;k++)if(Math.abs(c.rt[k]-c.rt[k-1])>1e-5||Math.abs(c.rb[k]-c.rb[k-1])>1e-5||c.to[k]!==c.to[k-1])mk(k);const idx=[];for(let k=a;k<=b;k++)if(kp[k])idx.push(k);
 const Z=k=>c.z0+k*c.dz,V=(r,z)=>new THREE.Vector2(r,z);
 const add=(pts,cols)=>{if(pts.length<2)return;const g=new THREE.LatheGeometry(pts,96);g.rotateZ(-Math.PI/2);const n=g.attributes.position.count,cl=new Float32Array(n*3),np=pts.length;
 for(let v=0;v<n;v++){const j=v%np,cc=cols[j];cl[v*3]=cc[0];cl[v*3+1]=cc[1];cl[v*3+2]=cc[2]}g.setAttribute('color',new THREE.BufferAttribute(cl,3));
@@ -1125,4 +1205,4 @@ document.querySelector('.g71card').addEventListener('input',pv);pv()})();
 <script>if(EMB){const M=document.getElementById('simMain'),w=document.createElement('div');w.className='setw';[...M.children].filter(e=>e.classList.contains('setbox')||e.querySelector(':scope>.setbox')||e.querySelector('[data-st]')||e.matches('.tabs')).forEach(e=>w.append(e));M.append(w);
 const b=document.createElement('button');b.id='ajb';b.type='button';b.className='g';b.textContent='Ajustes da máquina';b.onclick=()=>{document.documentElement.classList.toggle('aj');w.scrollIntoView({behavior:'smooth'})};document.querySelector('.simbar').append(b);
 addEventListener('load',()=>setTimeout(()=>{document.getElementById('ex').click();setTimeout(()=>{document.getElementById('gosim').click();
-const t0=Date.now(),q=()=>{if(typeof S3!=='undefined'&&S3.ready&&S3.fitDone){const T=S3.ct.target;T.set(-10,10,0);S3.cam.position.set(T.x+215,T.y+150,T.z+290);S3.cam.lookAt(T);S3.ct.update();document.getElementById('s3Axes').click();simDraw();document.getElementById('simPlay').click()}else if(Date.now()-t0<20000)setTimeout(q,200)};q()},500)},200))}</script>
+const t0=Date.now(),q=()=>{if(typeof S3!=='undefined'&&S3.ready&&S3.fitDone){const T=S3.ct.target;T.set(-28,2,0);S3.cam.position.set(T.x+150,T.y+130,T.z+330);S3.cam.lookAt(T);[S3.col,S3.cap].forEach(o=>{if(o)o.visible=false});S3.ct.update();document.getElementById('s3Axes').click();simDraw();document.getElementById('simPlay').click()}else if(Date.now()-t0<20000)setTimeout(q,200)};q()},500)},200))}</script>
