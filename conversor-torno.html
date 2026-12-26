@@ -339,18 +339,24 @@ G0 Z5.;
 G0 X250 Z250 T00;
 T0505 (BROCA D10);
 G97 S1100 M3;
-G0 X0 Z5.;
-G1 Z-10. F.12;
-G0 Z5.;
-G0 Z-9.;
-G1 Z-20. F.12;
-G0 Z5.;
-G0 Z-19.;
+G0 X0 Z2.;
+G1 Z-6. F.12;
+G0 Z2.;
+G0 Z-5.;
+G1 Z-14. F.12;
+G0 Z2.;
+G0 Z-13.;
+G1 Z-22. F.12;
+G0 Z2.;
+G0 Z-21.;
 G1 Z-30. F.12;
-G0 Z5.;
+G0 Z2.;
 G0 Z-29.;
+G1 Z-38. F.12;
+G0 Z2.;
+G0 Z-37.;
 G1 Z-40. F.12;
-G0 Z5.;
+G0 Z2.;
 G0 X250 Z250 T00;
 T0707 (BEDAME 3MM - CANAIS);
 G97 S900 M3;
@@ -704,7 +710,7 @@ if(has(75)){if(!hasXZ)continue;const xs=cx,zs=cz,xe=w.X!==undefined?w.X:cx,ze=w.
 let z=zs,n=0,pz=zs,px=xs;while(n++<2000){add(px,pz,xs,z,'r',ln,1);add(xs,z,xe,z,'f',ln,1);add(xe,z,xs,z,'r',ln,1);px=xs;pz=z;if(dir<0?z<=ze+1e-9:z>=ze-1e-9)break;z=dir<0?Math.max(ze,z-qs):Math.min(ze,z+qs)}
 add(xs,pz,xs,zs,'r',ln,1);cx=xs;cz=zs;continue}
 if(has(94)&&hasXZ){const xe=w.X!==undefined?w.X:cx,ze=w.Z!==undefined?w.Z:cz;add(cx,cz,cx,ze,'r',ln,1);add(cx,ze,xe,ze,'f',ln,1);add(xe,ze,xe,cz,'r',ln,1);add(xe,cz,cx,cz,'r',ln,1);continue}
-if((has(81)||has(83))&&w.Z!==undefined){const rz=w.R!==undefined?w.R:cz;add(cx,cz,cx,rz,'r',ln,1);add(cx,rz,cx,w.Z,'f',ln,1);add(cx,w.Z,cx,cz,'r',ln,1);continue}
+if((has(81)||has(83))&&w.Z!==undefined){const rz=w.R!==undefined?w.R:cz;add(cx,cz,cx,rz,'r',ln,1);const q=has(83)&&w.Q>0?w.Q/1000:0;if(q>0&&w.Z<rz){let z=rz,n=0;while(z>w.Z+1e-6&&n++<500){const z1=Math.max(w.Z,z-q),z0=n>1?Math.min(rz,z+1):rz;if(n>1){add(cx,rz,cx,z0,'r',ln,1);segs[segs.length-1].pk=1}add(cx,z0,cx,z1,'f',ln,1);segs[segs.length-1].pk=1;add(cx,z1,cx,rz,'r',ln,1);segs[segs.length-1].pk=1;z=z1}add(cx,rz,cx,cz,'r',ln,1)}else{add(cx,rz,cx,w.Z,'f',ln,1);add(cx,w.Z,cx,cz,'r',ln,1)}continue}
 if(has(76)){if(!hasXZ)continue;const xe=w.X!==undefined?w.X:cx,ze=w.Z!==undefined?w.Z:cz,N=8;
 for(let k=0;k<N;k++){const x=cx-(cx-xe)*Math.sqrt((k+1)/N);add(cx+2,cz,x,cz,'r',ln,1);add(x,cz,x,ze,'f',ln,1);if(w.F>0)segs[segs.length-1].th=w.F;add(x,ze,cx+2,ze,'r',ln,1);add(cx+2,ze,cx+2,cz,'r',ln,1)}continue}
 if(has(80)||has(70)||has(71)||has(72))continue;
@@ -715,7 +721,7 @@ if(g===0)add(cx,cz,nx,nz,'r',ln,0);else if(g===1)add(cx,cz,nx,nz,'f',ln,0);
 else{let a={x:cx,z:cz};for(const p of simArc(cx,cz,nx,nz,g===2,w.R,w.I,w.K)){add(a.x,a.z,p[0],p[1],'f',ln,0);a={x:p[0],z:p[1]}}}
 cx=nx;cz=nz}
 const VR=900,VF=70,cum=new Float64Array(segs.length);let T=0;
-segs.forEach((s,i)=>{T+=Math.max(1e-6,Math.hypot((s.x1-s.x0)/2,s.z1-s.z0)/(s.k==='r'?VR:VF));cum[i]=T});
+segs.forEach((s,i)=>{T+=Math.max(1e-6,Math.hypot((s.x1-s.x0)/2,s.z1-s.z0)/(s.pk?(s.k==='r'?130:28):s.k==='r'?VR:VF));cum[i]=T});
 let zmin=1e9,zmax=-1e9,rmax=0,mf=0,zf=-1e9,zfmin=1e9;
 for(const s of segs){zmin=Math.min(zmin,s.z0,s.z1);zmax=Math.max(zmax,s.z0,s.z1);rmax=Math.max(rmax,s.x0/2,s.x1/2);if(s.k==='f'&&!s.rt){mf=Math.max(mf,s.x0,s.x1);zf=Math.max(zf,s.z0,s.z1);zfmin=Math.min(zfmin,s.z0,s.z1)}}
 for(const t of tcs){zmin=Math.min(zmin,t.z);zmax=Math.max(zmax,t.z);rmax=Math.max(rmax,t.x/2)}
@@ -1193,14 +1199,14 @@ document.querySelector('.g71card').addEventListener('input',pv);pv()})();
 
 </body></html>
 <style>
-.emb body{background:#0d1520}.emb .top{display:none}.emb main{max-width:none;padding:14px 16px 18px}.emb main>.tabs{margin:0 0 12px;box-shadow:none}
+.emb body{background:#0d1520}.emb .top{display:none}.emb main{max-width:none;padding:14px 16px 18px}.emb main>.tabs{display:none}
 .emb #simbox{border:0;background:none;padding:0;box-shadow:none}.emb #simbox>h2,.emb #simbox .sub,.emb #simbox>p.hint,.emb #simLg,.emb #simSum,.emb #s3tools .chk{display:none}
 .emb #simMain:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .emb #simMain>.setw{display:none}.emb.aj #simMain>.setw{display:block}
-.emb .simcv{order:-2}.emb .simcv canvas{height:calc(100vh - 214px);min-height:380px;border:0;border-radius:12px}
+.emb .simcv{order:-2}.emb .simcv canvas{height:calc(100vh - 154px);min-height:380px;border:0;border-radius:12px}
 .emb .simbar{order:-1;margin:0}.emb .vbar{margin:0}.emb .siminfo{margin:0}
 #ajb{display:none}.emb #ajb{display:inline-flex}
-@media(min-width:1000px){.emb .cw:not([hidden]){position:absolute!important;left:auto!important;top:74px!important;right:30px!important;bottom:auto!important;width:330px!important;height:calc(100vh - 300px)!important;opacity:.94}}
+@media(min-width:1000px){.emb .cw:not([hidden]){position:absolute!important;left:auto!important;top:14px!important;right:30px!important;bottom:auto!important;width:330px!important;height:calc(100vh - 240px)!important;opacity:.94}}
 </style>
 <script>if(EMB){const M=document.getElementById('simMain'),w=document.createElement('div');w.className='setw';[...M.children].filter(e=>e.classList.contains('setbox')||e.querySelector(':scope>.setbox')||e.querySelector('[data-st]')||e.matches('.tabs')).forEach(e=>w.append(e));M.append(w);
 const b=document.createElement('button');b.id='ajb';b.type='button';b.className='g';b.textContent='Ajustes da máquina';b.onclick=()=>{document.documentElement.classList.toggle('aj');w.scrollIntoView({behavior:'smooth'})};document.querySelector('.simbar').append(b);
