@@ -399,7 +399,7 @@ drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');demoAj(false);set
 fi.onchange=()=>{demoAj(false);setFile(fi.files[0])};
 function setFile(f){if(!f)return;FILE=f;$('#fn').textContent=f.name+' ('+(f.size/1048576).toFixed(2)+' MB)';$('#go').disabled=false}
 $('#mode').onchange=e=>{const L=e.target.value==='lathe';$('#lt').hidden=!L;$('#mt').hidden=L;$('#nn').checked=L};
-const DEMO={simSl:'150',simSz:'1'};function demoAj(on){for(const k in DEMO){const e=$('#'+k);if(on)e.value=DEMO[k];else if(e.value===DEMO[k])e.value=''}SIM.lib=on?{5:{id:'drill_ind',d:10},7:{id:'groove',d:3}}:{}}
+const DEMO={simSl:'150',simSz:'1',simGr:'10'};function demoAj(on){for(const k in DEMO){const e=$('#'+k);if(on)e.value=DEMO[k];else if(e.value===DEMO[k])e.value=''}SIM.lib=on?{5:{id:'drill_ind',d:10},7:{id:'groove',d:3}}:{}}
 $('#ex').onclick=()=>{demoAj(true);$('#mode').value='lathe';$('#mode').onchange({target:$('#mode')});setFile(new File([SAMPLE_L],'exemplo.nc'));run()};
 $('#go').onclick=run;
 $('#dl').onclick=async()=>{if(!BLOB)return;
@@ -726,7 +726,7 @@ let zmin=1e9,zmax=-1e9,rmax=0,mf=0,zf=-1e9,zfmin=1e9;
 for(const s of segs){zmin=Math.min(zmin,s.z0,s.z1);zmax=Math.max(zmax,s.z0,s.z1);rmax=Math.max(rmax,s.x0/2,s.x1/2);if(s.k==='f'&&!s.rt){mf=Math.max(mf,s.x0,s.x1);zf=Math.max(zf,s.z0,s.z1);zfmin=Math.min(zfmin,s.z0,s.z1)}}
 for(const t of tcs){zmin=Math.min(zmin,t.z);zmax=Math.max(zmax,t.z);rmax=Math.max(rmax,t.x/2)}
 if(!segs.length){zmin=-50;zmax=50;rmax=50}
-const sd=ui.sd>0?ui.sd:(cyc0?cyc0.x:mf)||60,R=sd/2,zt=ui.sz!==null&&!isNaN(ui.sz)?ui.sz:(zf>-1e8?zf:0),zfm=zfmin<1e8?zfmin:zt-50,L0=ui.len>0?ui.len:(zt-zfm+45),gr=ui.grip>0?ui.grip:30,zc=zt-L0+gr,zr=zt-L0,Rc=ui.cd>0?ui.cd/2:Math.max(R*1.45,60),warn=zc>zfm-1?'Atenção: a face do mandril (Z'+zc.toFixed(1)+') invade a região usinada (até Z'+zfm.toFixed(1)+'). Aumente o comprimento do bruto ou reduza a pega.':'';
+const sd=ui.sd>0?ui.sd:(cyc0?cyc0.x:mf)||60,R=sd/2,zt=ui.sz!==null&&!isNaN(ui.sz)?ui.sz:(zf>-1e8?zf:0),zfm=zfmin<1e8?zfmin:zt-50,L0=ui.len>0?ui.len:(zt-zfm+(EMB?48+32*Math.max(1,sd*.725/105):45)),gr=ui.grip>0?ui.grip:30,zc=zt-L0+gr,zr=zt-L0,Rc=ui.cd>0?ui.cd/2:Math.max(R*1.45,60),warn=EMB&&zc+32*Math.max(1,Rc/105)>zfm-1&&zc<=zfm-1?'Atenção: a castanha invade a região usinada (até Z'+zfm.toFixed(1)+'). Aumente o comprimento do bruto ou reduza a pega em Ajustes da máquina.':zc>zfm-1?'Atenção: a face do mandril (Z'+zc.toFixed(1)+') invade a região usinada (até Z'+zfm.toFixed(1)+'). Aumente o comprimento do bruto ou reduza a pega.':'';
 const tools=[...new Set(segs.map(s=>s.t).filter(Boolean))].sort((a,b)=>a-b);
 const seen=new Set(),tc2=tcs.filter(t=>{const k=t.x+'/'+t.z;if(seen.has(k))return false;seen.add(k);return true});
 return{segs,cum,total:T||1,evs,tcs:tc2,tools,prof:prof||ui.prof||null,stock:{R,zt,zc,zr,Rc},b:{zmin,zmax,rmax},lines,ns:ui.ns||12,rt:ui.rt||120,tl:ui.tl||40,warn}}
@@ -1038,7 +1038,7 @@ const pre=idx=>{const a=new Int32Array(sg.length+1);let n=0;const set=new Set(id
 // mandril
 S3.chuck=null;
 if(S3.mod.chuck){const mnt=new THREE.Group();mnt.rotation.y=Math.PI/2;mnt.scale.setScalar(s);mnt.position.set(zc,0,0);const spin=new THREE.Group();const c=S3.mod.chuck.clone(true);spin.add(c);mnt.add(spin);S3.mach.add(mnt);S3.chuck={mnt,spin,c};
-const dx=Math.max(-18,R/s-30);c.traverse(o=>{const m=o.name&&o.name.match(/^jaw(\d)_/);if(m){const a=(90+120*(+m[1]))*Math.PI/180;o.position.set(Math.cos(a)*dx,Math.sin(a)*dx,0)}})}
+const Rm=R/s,hw=Math.min(17,.75*Rm),dx=EMB?Math.sqrt(Rm*Rm-hw*hw)-30:Math.max(-18,Rm-30);c.traverse(o=>{const m=o.name&&o.name.match(/^jaw(\d)_/);if(m){const a=(90+120*(+m[1]))*Math.PI/180;o.position.set(Math.cos(a)*dx,Math.sin(a)*dx,0);if(EMB&&o.isMesh){const g=o.geometry=o.geometry.clone(),P=g.attributes.position,ca=Math.cos(a),sa=Math.sin(a),tp=/_top/.test(o.name);for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i);let u=x*ca+y*sa,w=(-x*sa+y*ca)*hw/17;if(tp)u=92-(92-u)*62/52;P.setXY(i,u*ca-w*sa,u*sa+w*ca)}P.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere()}}})}
 // torre: disco glTF + só as ferramentas usadas no programa, cada uma na sua estação
 S3.tur=null;S3.cfg={};S3.st={};
 const lib=s3Lib(D);
@@ -1086,7 +1086,8 @@ function s3Fit(init){const D=SIM.data,st=D.stock,pt=SIM.fit==='part',cam=S3.cam,
 const x0=pt?st.zc-110*S3.s:Math.min(D.b.zmin,st.zc-110*S3.s),x1=pt?st.zt+300:D.b.zmax+330,yt=pt?st.R+250:Math.max(D.b.rmax,st.R)+250,yb=-(Math.max(st.R,105*S3.s)+60),cx=(x0+x1)/2,cy=(yt+yb)/2,span=Math.max((x1-x0)/(S3.w/S3.h),yt-yb)*1.15;
 const dist=(span/2/Math.tan(cam.fov*Math.PI/360)+160)*1.18;S3.dist=dist;S3.tgt=new THREE.Vector3(cx,cy,0);
 const v=S3.view;let d;if(v==='front')d=[0,0,1];else if(v==='top')d=[0,1,.0001];else d=[.55,.55,.9];const L=Math.hypot(...d);
-cam.position.set(cx+d[0]/L*dist,cy+d[1]/L*dist,d[2]/L*dist);ct.target.copy(S3.tgt);cam.up.set(0,v==='top'?0:1,v==='top'?-1:0);cam.lookAt(S3.tgt);ct.update();S3.fitDone=true}
+cam.position.set(cx+d[0]/L*dist,cy+d[1]/L*dist,d[2]/L*dist);ct.target.copy(S3.tgt);cam.up.set(0,v==='top'?0:1,v==='top'?-1:0);cam.lookAt(S3.tgt);ct.update();if(EMB&&init){emCam();if(S3.col)S3.col.visible=false;if(S3.cap)S3.cap.visible=false}S3.fitDone=true}
+function emCam(){const st=SIM.data.stock,L=st.zt-st.zc,c=$('#sim3'),k=Math.max(.5,L/120,st.R/38)*Math.max(1,1.45/((c.clientWidth||1)/(c.clientHeight||1)));S3.ct.target.set(st.zt-L*.3,2,0);S3.cam.position.set(st.zt-L*.3+150*k,2+130*k,330*k);S3.cam.lookAt(S3.ct.target);S3.ct.update()}
 const S3V=new THREE.Vector3();
 function s3Turret(p,dt){const D=SIM.data,tn=Math.max(1,(p&&p.t)||D.tools[0]||1),zp=p?p.z:D.stock.zt+5,rp=p?p.x/2:D.stock.R+40,t=S3.tur,ac=S3.st[tn];
 if(!t)return;const k=ac?ac.k:((tn-1)%12),tgt=-k*Math.PI/6;
@@ -1201,14 +1202,36 @@ document.querySelector('.g71card').addEventListener('input',pv);pv()})();
 <style>
 .emb body{background:#0d1520}.emb .top{display:none}.emb main{max-width:none;padding:14px 16px 18px}.emb main>.tabs{display:none}
 .emb #simbox{border:0;background:none;padding:0;box-shadow:none}.emb #simbox>h2,.emb #simbox .sub,.emb #simbox>p.hint,.emb #simLg,.emb #simSum,.emb #s3tools .chk{display:none}
-.emb #simMain:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.emb #simMain>.setw{display:none}.emb.aj #simMain>.setw{display:block}
+.emb #simMain:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+.emb .lft{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}.emb .lft>.setw{display:none}.emb.aj .lft>.setw{display:block}
+.emb .stk{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}.emb .stk .box{border-radius:14px;box-shadow:none}.emb .stk h2{margin:0 0 10px}
+#ndrop{border:2px dashed var(--line);border-radius:12px;padding:18px 12px;text-align:center;cursor:pointer;background:var(--soft)}#ndrop:hover,#ndrop.on,#ndrop:focus-visible{border-color:var(--acc)}
+.emb .stk summary{cursor:pointer;color:var(--acc);margin:12px 0 0}#npaste{width:100%;box-sizing:border-box;margin-top:8px;font:12.5px/1.5 "IBM Plex Mono",monospace;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
+.emb .stk .btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}#nst{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.nkp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.nkp div{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}.nkp b{display:block;font:600 17px/1.25 "IBM Plex Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nkp span{font-size:12.5px;color:var(--mute)}
+.emb #simCode,.emb #cwx{display:none}.emb .cw{position:relative!important;inset:auto!important;width:auto;max-width:none;height:360px;resize:none;border:0;border-radius:0;box-shadow:none;background:none;z-index:auto}.emb .cwh{cursor:default;border-radius:10px 10px 0 0}
+@media(max-width:900px){.emb #simMain:not([hidden]){grid-template-columns:minmax(0,1fr)}}
 .emb .simcv{order:-2}.emb .simcv canvas{height:calc(100vh - 154px);min-height:380px;border:0;border-radius:12px}
 .emb .simbar{order:-1;margin:0}.emb .vbar{margin:0}.emb .siminfo{margin:0}
 #ajb{display:none}.emb #ajb{display:inline-flex}
-@media(min-width:1000px){.emb .cw:not([hidden]){position:absolute!important;left:auto!important;top:14px!important;right:30px!important;bottom:auto!important;width:330px!important;height:calc(100vh - 240px)!important;opacity:.94}}
 </style>
 <script>if(EMB){const M=document.getElementById('simMain'),w=document.createElement('div');w.className='setw';[...M.children].filter(e=>e.classList.contains('setbox')||e.querySelector(':scope>.setbox')||e.querySelector('[data-st]')||e.matches('.tabs')).forEach(e=>w.append(e));M.append(w);
 const b=document.createElement('button');b.id='ajb';b.type='button';b.className='g';b.textContent='Ajustes da máquina';b.onclick=()=>{document.documentElement.classList.toggle('aj');w.scrollIntoView({behavior:'smooth'})};document.querySelector('.simbar').append(b);
-addEventListener('load',()=>setTimeout(()=>{document.getElementById('ex').click();setTimeout(()=>{document.getElementById('gosim').click();
-const t0=Date.now(),q=()=>{if(typeof S3!=='undefined'&&S3.ready&&S3.fitDone){const T=S3.ct.target;T.set(-28,2,0);S3.cam.position.set(T.x+150,T.y+130,T.z+330);S3.cam.lookAt(T);[S3.col,S3.cap].forEach(o=>{if(o)o.visible=false});S3.ct.update();document.getElementById('s3Axes').click();simDraw();document.getElementById('simPlay').click()}else if(Date.now()-t0<20000)setTimeout(q,200)};q()},500)},200))}</script>
+const lf=document.createElement('div');lf.className='lft';lf.append(...M.children);
+const st=document.createElement('div');st.className='stk';st.innerHTML='<div class="box"><h2>Programa do torno (X Z)</h2><div id="ndrop" tabindex="0" role="button" aria-label="Escolher arquivo NC"><b>Solte o .NC aqui</b><br>ou clique para escolher</div><input id="nfile" type="file" hidden><details><summary>Colar o NC em texto</summary><textarea id="npaste" rows="6" aria-label="Programa NC em texto" placeholder="Cole aqui o programa NC do torno"></textarea></details><div class="btns"><button type="button" id="ngo">Ler</button><button type="button" class="g" id="nex">Exemplo do eixo</button></div><div id="nst" role="status"></div><div class="nkp" id="nkp"></div><div id="nmsg"></div></div><div class="box" id="ncode"><h2>Programa</h2></div>';
+M.append(lf,st);document.getElementById('ncode').append(document.getElementById('codeWin'));SIM.codeOpen=true;
+const el=i=>document.getElementById(i),say=(t,ok)=>{const p=document.createElement('p');p.className='msg '+(ok?'ok':'w');p.style.margin='0';p.textContent=t;el('nmsg').replaceChildren(p)};
+async function ler(txt,nome,demo){if(!txt.trim()){el('nst').textContent='Escolha um arquivo ou cole um programa primeiro.';return}
+if(!/[XZUW]\s*-?[\d.]/i.test(simClean(txt.replace(/\n/g,' ')))){el('nst').textContent=nome+': não achei movimento em X ou Z. Confira se é um programa de torno.';return}
+el('mode').value='lathe';el('mode').onchange({target:el('mode')});demoAj(!!demo);setFile(new File([txt],nome));await run();showTab('s');
+const D=SIM.data;if(!D||SIM.progs.orig!==txt||!D.segs.length){el('nst').textContent=nome+': não consegui simular este programa.';el('nkp').textContent='';el('nmsg').textContent='';return}
+const cv=SIM.progs.conv.split('\n').filter(x=>x.trim()),cy=cv.map(simClean).filter(x=>/G7[0-4](?!\d).*P.*Q|G7[56](?!\d).*[XZ]|G8[1-9](?!\d).*Z|G9[024](?!\d).*[XZ].*F/.test(x)).length,zm=Math.min(...D.segs.filter(q=>q.k==='f').map(q=>Math.min(q.z0,q.z1))),n1=v=>String(+v.toFixed(1)).replace('.',',');
+el('nst').textContent=(demo?'exemplo: eixo M20 com canais':nome)+' lido.';
+el('nkp').replaceChildren(...[[D.tools.length,'ferramentas'],[cy,'ciclos Fanuc'],[txt.split('\n').filter(x=>x.trim()).length,'linhas lidas'],[cv.length,'linhas com ciclos'],['Ø'+n1(D.stock.R*2)+'×'+n1(D.stock.zt-D.stock.zr),'bruto (mm)'],[isFinite(zm)?'Z'+n1(zm):'-','Z mais fundo']].map(([a,b])=>{const d=document.createElement('div'),x=document.createElement('b'),y=document.createElement('span');x.textContent=a;y.textContent=b;d.append(x,y);return d}));
+if(D.warn)say(D.warn);else say('Leitura sem avisos. '+D.segs.length+' movimentos.',1);
+const t0=Date.now(),q=()=>{if(S3.ready&&S3.fitDone&&S3.data===SIM.data){if(!SIM.ax0){SIM.ax0=1;el('s3Axes').click()}simDraw();if(!SIM.play)el('simPlay').click()}else if(Date.now()-t0<20000){simDraw();setTimeout(q,200)}};q()}
+const arq=async f=>{if(f){el('npaste').value='';ler(await f.text(),f.name)}},dz=el('ndrop'),nf=el('nfile');
+dz.onclick=()=>nf.click();dz.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nf.click()}};nf.onchange=()=>{arq(nf.files[0]);nf.value=''};
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');arq(e.dataTransfer.files[0])};
+el('ngo').onclick=()=>ler(el('npaste').value,'programa colado');el('nex').onclick=()=>{el('npaste').value='';ler(SAMPLE_L,'exemplo.nc',1)};
+addEventListener('load',()=>setTimeout(()=>ler(SAMPLE_L,'exemplo.nc',1),200))}</script>

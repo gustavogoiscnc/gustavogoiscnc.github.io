@@ -63,7 +63,7 @@ h2{font-size:clamp(34px,5vw,50px)}h3{font-size:26px;font-weight:600}p{margin:0}a
 .nota{margin-top:18px;color:#c5cdcf;font-size:16px;max-width:75ch}
 @media(max-width:640px){.ab{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="conversores"><div class="w"><h2>Mexa nos conversores</h2><p class="lead">São ferramentas reais, rodando dentro da página. Abra uma, dê play na simulação e gire a máquina.</p>
+<section id="conversores"><div class="w"><h2>Mexa nos conversores</h2><p class="lead">São ferramentas reais, rodando dentro da página. Abra uma, dê play na simulação ou solte um programa seu.</p>
 <div class="ab">
 <button type="button" data-c="torno" aria-pressed="false"><img src="tela-torno.jpg" alt="Simulação 3D do torno no conversor"><span><b>Torno: ponto a ponto para ciclo Fanuc</b>Recebe um programa só com G0 e G1 e devolve com G71, G70, G94, G75 e furação, no padrão Fanuc 0i-TD. A simulação mostra o programa já convertido, em 2D e 3D.<br><em>Abrir o conversor de torno</em></span></button>
 <button type="button" data-c="laser" aria-pressed="false"><img src="tela-laser.jpg" alt="Máquina laser de 6 eixos cortando um tubo"><span><b>Laser 6 eixos: corte de tubo</b>Lê o código CNC e simula a máquina em 3D, com o cabeçote A/B e a placa girando o tubo no eixo C.<br><em>Abrir a máquina de 6 eixos</em></span></button>
@@ -138,9 +138,9 @@ const ver=i=>{document.querySelectorAll('#et button').forEach((e,k)=>e.setAttrib
 $('et').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ver(+b.dataset.i)});ver(J.length-1);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-const T={torno:['conversor-torno.html','Um exemplo já está rodando. Arraste para girar a máquina.'],laser:['conversor-laser.html','Um tubo de exemplo já está sendo cortado. Arraste para girar a máquina, ou solte um programa NC seu.']};
+const T={torno:['conversor-torno.html','Um exemplo já está rodando. Arraste para girar a máquina, ou solte um programa NC seu.'],laser:['conversor-laser.html','Um tubo de exemplo já está sendo cortado. Arraste para girar a máquina, ou solte um programa NC seu.']};
 const cs=document.querySelectorAll('.ab button');
-cs.forEach(b=>b.addEventListener('click',()=>{const t=T[b.dataset.c];cs.forEach(o=>o.setAttribute('aria-pressed',o===b));$('dica').textContent=t[1];$('cheia').href=t[0]+'?v=15#site';$('fr').src=t[0]+'?v=15#site';$('pal').hidden=false;$('pal').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}));
+cs.forEach(b=>b.addEventListener('click',()=>{const t=T[b.dataset.c];cs.forEach(o=>o.setAttribute('aria-pressed',o===b));$('dica').textContent=t[1];$('cheia').href=t[0]+'?v=16#site';$('fr').src=t[0]+'?v=16#site';$('pal').hidden=false;$('pal').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}));
 $('fecha').addEventListener('click',()=>{$('pal').hidden=true;$('fr').src='about:blank';cs.forEach(o=>o.setAttribute('aria-pressed',false))});
 
 const PJ=[['Peão de xadrez','peao-3d','peao-desenho','Modelado no SolidWorks para praticar design paramétrico e modelagem 3D, com proporções precisas e superfícies suaves. Usa operações de revolução e fillet.'],['Eixo com rosca externa','eixo-3d','eixo-desenho','Modelado no NX a partir de especificações técnicas detalhadas, para garantir encaixe e funcionamento em um sistema mecânico.'],['Peça modelo','peca-modelo-3d','peca-modelo-desenho','Exemplo de furação e fresagem, com espelhamento e esboço para otimizar a modelagem paramétrica.'],['Design multidimensional','peca-cortada-3d','peca-cortada-desenho','Peça com furação e fresagem, apresentada inteira e em corte para mostrar o interior.','peca-cortada-secao']];
